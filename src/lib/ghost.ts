@@ -30,6 +30,26 @@ export const ghost = configured
 
 export type GhostPost = PostOrPage;
 
+// Ghost caps every Content API browse at 100 items, even with limit: 'all'
+// (Ghost 6). browseAll walks the pages so lists, tag archives and the sitemap
+// see every published post, not just the newest 100.
+const GHOST_MAX_PAGE = 100;
+
+type Browsable<T> = {
+  browse: (options?: Params) => Promise<T[] & { meta?: { pagination?: { next?: number | null } } }>;
+};
+
+async function browseAll<T>(resource: Browsable<T>, options: Params): Promise<T[]> {
+  const items: T[] = [];
+  let page: number | null | undefined = 1;
+  while (page) {
+    const batch = await resource.browse({ ...options, limit: GHOST_MAX_PAGE, page } as Params);
+    items.push(...batch);
+    page = batch.meta?.pagination?.next;
+  }
+  return items;
+}
+
 // ── URL helpers: mirror Ghost's public pattern (trailing slash) so existing
 // indexed URLs keep resolving and canonicals match. ──────────────────────────
 export const postUrl = (slug?: string) => `/blog/${slug ?? ''}/`;
@@ -41,10 +61,12 @@ export const BLOG_PAGE_SIZE = 12;
 export async function getPosts(limit: number | 'all' = 'all'): Promise<GhostPost[]> {
   if (!ghost) return [];
   try {
-    return await ghost.posts.browse({
-      limit,
-      include: ['tags', 'authors'],
-    } as Params);
+    const options = { include: ['tags', 'authors'] } as Params;
+    if (limit === 'all' || limit > GHOST_MAX_PAGE) {
+      const all = await browseAll<GhostPost>(ghost.posts as unknown as Browsable<GhostPost>, options);
+      return limit === 'all' ? all : all.slice(0, limit);
+    }
+    return await ghost.posts.browse({ ...options, limit } as Params);
   } catch (error) {
     console.error('Ghost API Error (getPosts):', error);
     return [];
@@ -55,8 +77,7 @@ export async function getPosts(limit: number | 'all' = 'all'): Promise<GhostPost
 export async function getPostsByTag(tagSlug: string): Promise<GhostPost[]> {
   if (!ghost) return [];
   try {
-    return await ghost.posts.browse({
-      limit: 'all',
+    return await browseAll<GhostPost>(ghost.posts as unknown as Browsable<GhostPost>, {
       include: ['tags', 'authors'],
       filter: `tag:${tagSlug}`,
     } as Params);
@@ -81,7 +102,7 @@ export async function getTag(tagSlug: string) {
 export async function getTags() {
   if (!ghost) return [];
   try {
-    return await ghost.tags.browse({ limit: 'all', filter: 'visibility:public' } as Params);
+    return await browseAll(ghost.tags as unknown as Browsable<Awaited<ReturnType<typeof ghost.tags.read>>>, { filter: 'visibility:public' } as Params);
   } catch (error) {
     console.error('Ghost API Error (getTags):', error);
     return [];

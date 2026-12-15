@@ -4,7 +4,7 @@ import PostCard from '../blog/PostCard.astro';
 import { getPosts } from '../../lib/ghost';
 
 // Latest 3 posts for the landing teaser (SSR, fetched per request).
-const posts = (await getPosts('all')).slice(0, 3);
+const posts = await getPosts(3);
 ---
 
 {posts.length > 0 && (

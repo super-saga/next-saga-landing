@@ -32,7 +32,7 @@ const waShareUrl = `https://wa.me/?text=${encodeURIComponent(pageTitle + ' ' + s
 const emailShareUrl = `mailto:?subject=${encodeURIComponent(pageTitle)}&body=${encodeURIComponent(shareUrl)}`;
 
 // A few related posts (exclude the current one).
-const related = (await getPosts('all')).filter((p) => p.slug !== post.slug).slice(0, 3);
+const related = (await getPosts(4)).filter((p) => p.slug !== post.slug).slice(0, 3);
 
 const metaDesc = post.excerpt || post.meta_description || `Artikel Sahabat Warga: ${post.title}`;
 
@@ -144,10 +144,10 @@ const articleJsonLd = {
     </div>
 
     <!-- ========== ARTICLE BODY: two-column layout ========== -->
-    <div class="px-4 sm:px-8 lg:px-[120px] py-[48px] lg:py-[72px] pb-[64px] lg:pb-[96px] flex flex-col lg:flex-row gap-10 lg:gap-[80px] justify-center items-start">
+    <div class="px-4 sm:px-8 lg:px-16 xl:px-[120px] py-[48px] lg:py-[72px] pb-[64px] lg:pb-[96px] flex flex-col xl:flex-row gap-10 xl:gap-[80px] justify-center items-center xl:items-start">
 
       <!-- SIDEBAR -->
-      <aside class="w-full lg:w-[240px] shrink-0 flex flex-col gap-8 lg:sticky lg:top-8">
+      <aside class="w-full max-w-[760px] xl:w-[240px] shrink-0 flex flex-col gap-8 xl:sticky xl:top-8">
 
         <!-- TOC -->
         <div id="toc-block" class="hidden flex-col gap-1">
@@ -205,7 +205,7 @@ const articleJsonLd = {
       </aside>
 
       <!-- ARTICLE CONTENT COLUMN -->
-      <div class="min-w-0 w-full lg:w-[760px] lg:max-w-[760px] shrink-0 flex flex-col gap-6">
+      <div class="min-w-0 w-full max-w-[760px] xl:w-[760px] shrink-0 flex flex-col gap-6">
 
         <!-- Tips Sobi callout (before prose; position matches ref placement inside article flow) -->
         <div class="w-full flex items-start gap-4 px-4 py-5 lg:px-[24px] lg:py-[20px] bg-[#EEFBF5] outline outline-1 outline-[#C9F5E4] -outline-offset-[0.5px] rounded-[20px]">

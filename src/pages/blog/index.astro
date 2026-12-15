@@ -118,10 +118,10 @@ const canonical = new URL('/blog/', Astro.site ?? 'https://saga.co.id').toString
       {featured && (
         <a
           href={postUrl(featured.slug)}
-          class="group flex flex-col lg:flex-row gap-[56px] items-center no-underline"
+          class="group flex flex-col xl:flex-row gap-6 xl:gap-[56px] items-center no-underline"
         >
           {/* Cover */}
-          <div class="relative w-full lg:w-[680px] lg:shrink-0 h-[280px] lg:h-[440px] rounded-[28px] overflow-hidden bg-surface-muted">
+          <div class="relative w-full xl:w-[680px] xl:shrink-0 h-[220px] sm:h-[320px] lg:h-[400px] xl:h-[440px] rounded-[28px] overflow-hidden bg-surface-muted">
             {featured.feature_image ? (
               <img
                 src={featured.feature_image}
@@ -212,7 +212,7 @@ const canonical = new URL('/blog/', Astro.site ?? 'https://saga.co.id').toString
 
       {/* ── Latest header ── */}
       {rest.length > 0 && (
-        <div class="border-t border-border pt-[40px] flex flex-row justify-between items-end">
+        <div class="border-t border-border pt-[40px] flex flex-row flex-wrap gap-x-4 gap-y-2 justify-between items-end">
           <h2 class="text-[28px] font-extrabold tracking-[-0.6px] text-ink-900 whitespace-nowrap">
             Artikel terbaru
           </h2>
@@ -357,7 +357,7 @@ const canonical = new URL('/blog/', Astro.site ?? 'https://saga.co.id').toString
 
     {/* ── Newsletter band ── */}
     <div class="px-4 sm:px-6 lg:px-[120px] pb-[112px]">
-      <div class="flex flex-col lg:flex-row gap-[48px] p-[48px] lg:p-[48px_64px_48px_48px] bg-emerald-900 rounded-[32px] items-center overflow-hidden">
+      <div class="flex flex-col lg:flex-row gap-8 lg:gap-[48px] p-6 sm:p-10 lg:p-[48px_64px_48px_48px] bg-emerald-900 rounded-[32px] items-center overflow-hidden">
 
         {/* Mascot */}
         <div class="shrink-0">

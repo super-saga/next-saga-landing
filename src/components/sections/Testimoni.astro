@@ -28,13 +28,13 @@ const infoPathD = "M7 9.625q0.12305 0 0.20508-0.08203 0.08545-0.08545 0.08545-0.
 <!-- 11 · Testimoni -->
 <section id="testimoni" class="bg-surface">
   <!-- Desktop: 112px top/bottom, 120px left/right. Mobile: 48px top/bottom, 20px sides -->
-  <div class="flex flex-col gap-[48px] py-[112px] px-[120px] max-lg:py-16 max-lg:px-5 max-md:py-12 max-md:px-4">
+  <div class="flex flex-col gap-[48px] py-[112px] px-16 xl:px-[120px] max-lg:py-16 max-lg:px-5 max-md:py-12 max-md:px-4">
 
     <!-- Head: header left + placeholder notice right -->
     <div class="flex flex-row justify-between items-end gap-6 max-lg:flex-col max-lg:items-start">
 
       <!-- Header -->
-      <div class="w-[620px] shrink-0 flex flex-col gap-[16px] max-lg:w-full">
+      <div class="w-[620px] shrink min-w-0 flex flex-col gap-[16px] max-lg:w-full">
         <!-- Eyebrow -->
         <p class="text-[13px] leading-normal text-text-brand font-bold tracking-[1.2px] whitespace-nowrap">
           TESTIMONI
@@ -47,7 +47,7 @@ const infoPathD = "M7 9.625q0.12305 0 0.20508-0.08203 0.08545-0.08545 0.08545-0.
 
       <!-- Placeholder Notice (honesty R-18 — keep visible) -->
       <div
-        class="w-[420px] shrink-0 flex flex-row gap-[10px] p-[14px_16px] bg-surface-muted rounded-[12px] max-lg:w-full"
+        class="w-[420px] max-xl:w-[340px] shrink-0 flex flex-row gap-[10px] p-[14px_16px] bg-surface-muted rounded-[12px] max-lg:w-full"
         role="note"
         aria-label="Status konten"
       >
@@ -73,9 +73,9 @@ const infoPathD = "M7 9.625q0.12305 0 0.20508-0.08203 0.08545-0.08545 0.08545-0.
       {testimoni.items.map((item, i) => (
         <article
           class={[
-            'flex-1 h-[320px] flex flex-col gap-[24px] p-[32px] justify-between items-start rounded-[24px]',
+            'flex-1 min-w-0 min-h-[320px] flex flex-col gap-[24px] p-6 xl:p-[32px] justify-between items-start rounded-[24px]',
             cardBg[i % cardBg.length],
-            'max-lg:h-auto max-lg:min-h-[280px] u-hover-lift',
+            'max-lg:min-h-[280px] u-hover-lift',
           ].join(' ')}
           aria-labelledby={`testimoni-name-${i}`}
         >

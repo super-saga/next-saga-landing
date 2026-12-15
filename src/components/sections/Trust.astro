@@ -11,21 +11,21 @@ const supporting = trust.points.slice(1);
   ink dark surface, desktop-first. AA contrast guaranteed: all text on dark bg uses white/mint.
 -->
 <section id="trust" class="bg-[#0F1A17] w-full">
-  <div class="box-border w-full flex flex-col gap-[56px] px-4 py-[80px] sm:px-8 lg:px-[120px] lg:py-[112px]">
+  <div class="box-border w-full flex flex-col gap-[56px] px-4 py-[80px] sm:px-8 xl:px-[120px] xl:py-[112px]">
 
     <!-- Header -->
     <Reveal>
-      <div class="flex flex-col gap-[16px] w-full lg:w-[900px]">
+      <div class="flex flex-col gap-[16px] w-full xl:w-[900px]">
         <!-- Eyebrow -->
         <p class="text-[13px] leading-normal font-bold tracking-[1.2px] text-[#5FD4AE] uppercase">
           TRANSPARANSI
         </p>
         <!-- Heading -->
-        <h2 class="text-[28px] leading-[36px] lg:text-[40px] lg:leading-[48px] font-bold tracking-[-0.8px] text-white">
+        <h2 class="text-[28px] leading-[36px] xl:text-[40px] xl:leading-[48px] font-bold tracking-[-0.8px] text-white">
           {trust.heading}
         </h2>
         <!-- Subhead — not in content.id.ts model; sourced from reference spec -->
-        <p class="text-[16px] leading-[26px] lg:text-[18px] lg:leading-[29px] font-normal text-[#E3E7E5]">
+        <p class="text-[16px] leading-[26px] xl:text-[18px] xl:leading-[29px] font-normal text-[#E3E7E5]">
           Kepercayaan warga dimulai dari kejelasan alur uang. Ini cara Sahabat Warga menjaganya.
         </p>
       </div>
@@ -33,10 +33,10 @@ const supporting = trust.points.slice(1);
 
     <!-- Grid: Lead card + Supporting stack -->
     <Reveal delay={80}>
-      <div class="flex flex-col lg:flex-row gap-[24px] w-full items-start">
+      <div class="flex flex-col xl:flex-row gap-[24px] w-full items-start">
 
         <!-- ── Lead card: Saldo Komunitas ── -->
-        <div class="flex flex-col gap-[20px] p-[32px] lg:p-[48px] bg-[#C9F5E4] rounded-[32px] w-full lg:w-[588px] shrink-0">
+        <div class="flex flex-col gap-[20px] p-[32px] xl:p-[48px] bg-[#C9F5E4] rounded-[32px] w-full xl:w-[588px] shrink-0">
 
           <!-- Top section -->
           <div class="flex flex-col gap-[20px]">
@@ -49,12 +49,12 @@ const supporting = trust.points.slice(1);
             </div>
 
             <!-- Title -->
-            <h3 class="text-[24px] leading-[30px] lg:text-[32px] lg:leading-[38px] font-bold tracking-[-0.5px] text-[#06372A]">
+            <h3 class="text-[24px] leading-[30px] xl:text-[32px] xl:leading-[38px] font-bold tracking-[-0.5px] text-[#06372A]">
               {trust.points[0].title}
             </h3>
 
             <!-- Body -->
-            <p class="text-[16px] leading-[26px] lg:text-[18px] lg:leading-[29px] font-medium text-[#06372A]">
+            <p class="text-[16px] leading-[26px] xl:text-[18px] xl:leading-[29px] font-medium text-[#06372A]">
               Pembayaran warga terkumpul di saldo komunitas dan tercatat otomatis. Pengurus
               mencairkannya ke rekening kas, manual dengan persetujuan atau terjadwal otomatis.
             </p>
@@ -135,7 +135,7 @@ const supporting = trust.points.slice(1);
           {/* Tercatat Otomatis */}
           <Reveal delay={120}>
             <article
-              class="flex flex-row gap-[24px] p-[28px] lg:p-[36px] bg-[#1B2724] rounded-[24px] w-full"
+              class="flex flex-row gap-[24px] p-[28px] xl:p-[36px] bg-[#1B2724] rounded-[24px] w-full"
               aria-labelledby="trust-tercatat"
             >
               <!-- Tile -->
@@ -147,10 +147,10 @@ const supporting = trust.points.slice(1);
               </div>
               <!-- Text -->
               <div class="flex flex-col gap-[8px] flex-1">
-                <h3 id="trust-tercatat" class="text-[20px] leading-[27px] lg:text-[22px] lg:leading-[29px] font-bold text-white">
+                <h3 id="trust-tercatat" class="text-[20px] leading-[27px] xl:text-[22px] xl:leading-[29px] font-bold text-white">
                   {supporting[0].title}
                 </h3>
-                <p class="text-[15px] leading-[24px] lg:text-[16px] lg:leading-[26px] font-normal text-[#E3E7E5]">
+                <p class="text-[15px] leading-[24px] xl:text-[16px] xl:leading-[26px] font-normal text-[#E3E7E5]">
                   {supporting[0].body}
                 </p>
               </div>
@@ -160,7 +160,7 @@ const supporting = trust.points.slice(1);
           {/* Akses Sesuai Peran */}
           <Reveal delay={160}>
             <article
-              class="flex flex-row gap-[24px] p-[28px] lg:p-[36px] bg-[#1B2724] rounded-[24px] w-full"
+              class="flex flex-row gap-[24px] p-[28px] xl:p-[36px] bg-[#1B2724] rounded-[24px] w-full"
               aria-labelledby="trust-akses"
             >
               <!-- Tile -->
@@ -172,10 +172,10 @@ const supporting = trust.points.slice(1);
               </div>
               <!-- Text -->
               <div class="flex flex-col gap-[8px] flex-1">
-                <h3 id="trust-akses" class="text-[20px] leading-[27px] lg:text-[22px] lg:leading-[29px] font-bold text-white">
+                <h3 id="trust-akses" class="text-[20px] leading-[27px] xl:text-[22px] xl:leading-[29px] font-bold text-white">
                   {supporting[1].title}
                 </h3>
-                <p class="text-[15px] leading-[24px] lg:text-[16px] lg:leading-[26px] font-normal text-[#E3E7E5]">
+                <p class="text-[15px] leading-[24px] xl:text-[16px] xl:leading-[26px] font-normal text-[#E3E7E5]">
                   {supporting[1].body}
                 </p>
               </div>

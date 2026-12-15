@@ -11,7 +11,7 @@ const esc = (s = '') =>
 // /blog/rss and /blog/rss/ redirect here (see vercel.json).
 export const GET: APIRoute = async ({ site }) => {
   const origin = (site?.toString().replace(/\/$/, '')) || SITE;
-  const posts = (await getPosts('all')).slice(0, 50);
+  const posts = await getPosts(50);
 
   const items = posts
     .map((p) => {

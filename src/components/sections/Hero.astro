@@ -15,20 +15,20 @@ import { WA_URL } from '../../config';
     Content wrapper: on the 1440px canvas the hero has p-[72px_120px_96px_120px].
     We replicate this with max-w-[1200px] + horizontal padding and vertical py.
   -->
-  <div class="mx-auto w-full max-w-[1200px] px-5 lg:px-0 pt-[72px] pb-[96px] lg:pt-[72px] lg:pb-[96px] md:pt-12 md:pb-16 sm:pt-10 sm:pb-12">
+  <div class="mx-auto w-full max-w-[1200px] px-5 md:px-8 xl:px-0 pt-8 pb-12 sm:pt-10 md:pt-12 md:pb-16 lg:pt-[72px] lg:pb-[96px]">
 
-    <div class="flex flex-col lg:flex-row items-center gap-[64px] lg:gap-[64px] gap-10">
+    <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-[64px]">
 
       <!-- ─── LEFT: Copy + CTAs ─── -->
-      <div class="flex-1 min-w-0 flex flex-col gap-[28px]">
+      <div class="w-full lg:w-auto flex-1 min-w-0 flex flex-col gap-5 md:gap-[28px]">
 
         <Reveal>
           <h1
             class="font-extrabold tracking-[-2.2px] text-[#0F1A17] w-full
-                   text-[68px] leading-[71px]
+                   text-[32px] leading-[38px] tracking-[-0.8px]
+                   sm:text-[40px] sm:leading-[46px] sm:tracking-[-1px]
                    md:text-[48px] md:leading-[54px] md:tracking-[-1.5px]
-                   sm:text-[36px] sm:leading-[42px] sm:tracking-[-1px]
-                   max-sm:text-[30px] max-sm:leading-[36px] max-sm:tracking-[-0.6px]"
+                   xl:text-[68px] xl:leading-[71px] xl:tracking-[-2.2px]"
           >
             {hero.headline}
           </h1>
@@ -37,9 +37,9 @@ import { WA_URL } from '../../config';
         <Reveal delay={80}>
           <p
             class="font-normal text-[#6B7672]
-                   text-[20px] leading-[32px]
+                   text-[16px] leading-[26px]
                    md:text-[17px] md:leading-[28px]
-                   sm:text-[15px] sm:leading-[24px]"
+                   xl:text-[20px] xl:leading-[32px]"
           >
             {hero.subhead}
           </p>
@@ -50,16 +50,16 @@ import { WA_URL } from '../../config';
           <div class="flex flex-col gap-[16px] pt-[12px]">
 
             <!-- Row: Primary + Secondary -->
-            <div class="flex flex-row flex-wrap gap-[12px] items-center">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap gap-[12px] sm:items-center">
               <a
                 href="#mulai"
                 data-open="waitlist"
                 class="inline-flex items-center justify-center whitespace-nowrap
-                       h-[52px] px-[28px] rounded-full
+                       w-full sm:w-auto h-[52px] px-[28px] rounded-full
                        bg-[#0E9F76] text-white text-[16px] font-bold leading-none
                        transition-opacity duration-150 hover:opacity-90
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E9F76] focus-visible:ring-offset-2
-                       sm:h-[48px] sm:px-[22px] sm:text-[15px]"
+                       max-sm:h-[48px] max-sm:px-[20px] max-sm:text-[15px]"
               >
                 {hero.ctaPrimary}
               </a>
@@ -67,12 +67,12 @@ import { WA_URL } from '../../config';
                 href="#mulai"
                 data-open="waitlist"
                 class="inline-flex items-center justify-center whitespace-nowrap
-                       h-[52px] px-[28px] rounded-full
+                       w-full sm:w-auto h-[52px] px-[28px] rounded-full
                        bg-white text-[#0F1A17] text-[16px] font-bold leading-none
                        [outline:1.5px_solid_#E3E7E5] [outline-offset:-0.75px]
                        transition-colors duration-150 hover:bg-[#F6F7F6]
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E9F76] focus-visible:ring-offset-2
-                       sm:h-[48px] sm:px-[22px] sm:text-[15px]"
+                       max-sm:h-[48px] max-sm:px-[20px] max-sm:text-[15px]"
               >
                 {hero.ctaSecondary}
               </a>
@@ -87,7 +87,7 @@ import { WA_URL } from '../../config';
                      text-[16px] font-bold text-[#08745A] leading-none whitespace-nowrap
                      transition-opacity duration-150 hover:opacity-80
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#08745A] focus-visible:ring-offset-2
-                     sm:text-[15px]"
+                     max-sm:text-[15px]"
             >
               <!-- WhatsApp logo (phosphor) -->
               <svg
@@ -121,7 +121,7 @@ import { WA_URL } from '../../config';
 
         <!-- Microcopy -->
         <Reveal delay={220}>
-          <div class="flex flex-row items-center gap-[8px]">
+          <div class="flex flex-row items-start sm:items-center gap-[8px]">
             <!-- check_circle (Material Symbols Rounded) -->
             <svg
               viewBox="0 0 14 14"
@@ -134,7 +134,7 @@ import { WA_URL } from '../../config';
                 fill="#0E9F76"
               />
             </svg>
-            <span class="text-[14px] leading-normal font-medium text-[#6B7672] whitespace-nowrap">
+            <span class="text-[14px] leading-normal font-medium text-[#6B7672]">
               {hero.microcopy}
             </span>
           </div>
@@ -217,54 +217,29 @@ import { WA_URL } from '../../config';
 
 <style>
   /*
-    On desktop (>=1024px): visual is exactly 520x620px, no scaling.
-    On smaller screens: scale the 520x620 block proportionally so it fits
-    without causing horizontal overflow. Transform-origin: top center keeps
-    it aligned with the column.
+    The visual is composed at 520x620px (pen.dev desktop reference). Below
+    desktop the outer box reserves the scaled size and the inner panel is
+    scaled from its top-left corner, so nothing spills sideways.
   */
+  .hero-visual-wrapper { width: 100%; display: flex; justify-content: center; }
   .hero-visual-scale {
-    transform-origin: top center;
+    --s: 1;
+    width: calc(520px * var(--s));
+    height: calc(620px * var(--s));
   }
-
-  /* ≥ 1024px: full size, wrapper takes 520px naturally */
+  .hero-visual-scale > div {
+    transform: scale(var(--s));
+    transform-origin: top left;
+  }
   @media (min-width: 1024px) {
-    .hero-visual-wrapper {
-      width: 520px;
-    }
+    .hero-visual-wrapper { width: auto; justify-content: flex-end; }
+    .hero-visual-scale { --s: 0.8; }
   }
-
-  /* 640px – 1023px: scale so width fits the available column width */
-  @media (max-width: 1023px) {
-    .hero-visual-wrapper {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-    .hero-visual-scale {
-      /* scale down to ~80% on tablet */
-      transform: scale(0.75);
-      transform-origin: top center;
-      /* Reserve the scaled height so the section doesn't collapse */
-      height: calc(620px * 0.75);
-      width: calc(520px * 0.75);
-    }
+  @media (min-width: 1280px) {
+    .hero-visual-scale { --s: 1; }
   }
-
-  /* < 480px (mobile): scale further so 520px fits within ~375px viewport */
-  @media (max-width: 480px) {
-    .hero-visual-scale {
-      transform: scale(0.64);
-      height: calc(620px * 0.64);
-      width: calc(520px * 0.64);
-    }
-  }
-
-  /* < 400px: even smaller */
-  @media (max-width: 400px) {
-    .hero-visual-scale {
-      transform: scale(0.56);
-      height: calc(620px * 0.56);
-      width: calc(520px * 0.56);
-    }
-  }
+  @media (max-width: 1023px) { .hero-visual-scale { --s: 0.75; } }
+  @media (max-width: 480px)  { .hero-visual-scale { --s: 0.64; } }
+  @media (max-width: 400px)  { .hero-visual-scale { --s: 0.54; } }
+  @media (max-width: 340px)  { .hero-visual-scale { --s: 0.5; } }
 </style>
