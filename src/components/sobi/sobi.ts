@@ -1,17 +1,19 @@
 /**
- * Sobi state controller
+ * Sobi state controller (v2, inline SVG; no Rive).
  *
- * State priority (highest to lowest):
- *   speaking > thinking > listening > greeting/success/error (triggers) > idle
+ * Every element rendered by Sobi.astro ([data-sobi]) is driven from here:
+ *   - eyes and head follow the pointer (one shared listener + rAF),
+ *   - each Sobi blinks on its own every 3–6 s,
+ *   - interactive Sobi: tap = happy 1.4 s, drag = lifted (kaget) and springs
+ *     back, falls asleep after 15 s without activity,
+ *   - app states from the chat via window.setSobiState / 'sobi:state'.
+ * Movement stops under prefers-reduced-motion (moods still change) and the
+ * loop pauses while the tab is hidden.
  *
  * Exposes:
  *   window.setSobiState(state)
  *   CustomEvent 'sobi:state' with detail = state string
  *   window.__sobiUpdateBubble(state) — set by SobiLauncher to update speech bubble text
- *
- * Supports multiple Sobi instances on the same page. Every Rive canvas that
- * loads successfully registers its inputs via registerSobiInputs(); setSobiState
- * then drives ALL registered instances simultaneously.
  */
 
 export type SobiState =
@@ -23,113 +25,204 @@ export type SobiState =
   | 'success'
   | 'error';
 
-type RiveInput = {
-  name: string;
-  value: boolean | number;
-  fire?: () => void;
+type Mood = 'netral' | 'mendengar' | 'berpikir' | 'bicara' | 'senang' | 'tidur' | 'bingung' | 'kaget';
+
+const STATE_TO_MOOD: Record<SobiState, Mood> = {
+  idle: 'netral',
+  greeting: 'senang',
+  listening: 'mendengar',
+  thinking: 'berpikir',
+  speaking: 'bicara',
+  success: 'senang',
+  error: 'bingung',
 };
 
-// Registry of all loaded Rive input sets — one entry per Sobi instance.
-const _registry: RiveInput[][] = [];
-let _pendingState: SobiState | null = null;
+const BUBBLE_TEXT: Record<SobiState, string> = {
+  idle: 'Siap membantu!',
+  greeting: 'Halo, warga!',
+  listening: 'Sobi mendengarkan...',
+  thinking: 'Sobi sedang berpikir...',
+  speaking: '...',
+  success: 'Berhasil!',
+  error: 'Maaf, ada kendala.',
+};
 
-function findInput(inputs: RiveInput[], name: string): RiveInput | undefined {
-  return inputs.find((i) => i.name === name);
+const SLEEP_AFTER_MS = 15_000;
+const TAP_HAPPY_MS = 1_400;
+
+type Instance = {
+  el: HTMLElement;
+  base: Mood; // from the markup's data-mood
+  temp: Mood | null;
+  tempTimer?: number;
+  look: { x: number; y: number };
+  drag: { x: number; y: number; moved: boolean; id: number } | null;
+  blinkTimer?: number;
+};
+
+const instances: Instance[] = [];
+let appMood: Mood | null = null;
+let pointer: { x: number; y: number } | null = null;
+let lastActivity = Date.now();
+let frame = 0;
+
+const reduceQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reduced = () => reduceQuery?.matches ?? false;
+const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+
+function moodOf(inst: Instance): Mood {
+  if (inst.drag?.moved) return 'kaget';
+  return inst.temp ?? appMood ?? inst.base;
 }
 
-function applyStateToInputs(inputs: RiveInput[], state: SobiState): void {
-  // Clear all boolean flags first.
-  const isListening = findInput(inputs, 'isListening');
-  const isThinking = findInput(inputs, 'isThinking');
-  const isSpeaking = findInput(inputs, 'isSpeaking');
+function render(inst: Instance): void {
+  const mood = moodOf(inst);
+  if (inst.el.dataset.mood !== mood) inst.el.dataset.mood = mood;
+  let { x, y } = inst.look;
+  if (mood === 'berpikir') ({ x, y } = { x: 0.7, y: -0.85 });
+  if (mood === 'tidur') ({ x, y } = { x: 0, y: 0.2 });
+  inst.el.style.setProperty('--lx', x.toFixed(3));
+  inst.el.style.setProperty('--ly', y.toFixed(3));
+}
 
-  if (isListening) isListening.value = false;
-  if (isThinking) isThinking.value = false;
-  if (isSpeaking) isSpeaking.value = false;
-
-  switch (state) {
-    case 'listening':
-      if (isListening) isListening.value = true;
-      break;
-    case 'thinking':
-      if (isThinking) isThinking.value = true;
-      break;
-    case 'speaking':
-      if (isSpeaking) isSpeaking.value = true;
-      break;
-    case 'greeting': {
-      const greet = findInput(inputs, 'greet');
-      if (greet?.fire) greet.fire();
-      break;
+function tick(): void {
+  frame = 0;
+  for (const inst of instances) {
+    if (pointer && !reduced()) {
+      const r = inst.el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height * 0.45;
+      const reach = Math.max(window.innerWidth, window.innerHeight) * 0.35;
+      inst.look = { x: clamp((pointer.x - cx) / reach), y: clamp((pointer.y - cy) / reach) };
     }
-    case 'success': {
-      const celebrate = findInput(inputs, 'celebrate');
-      if (celebrate?.fire) celebrate.fire();
-      break;
-    }
-    case 'error': {
-      const showError = findInput(inputs, 'showError');
-      if (showError?.fire) showError.fire();
-      break;
-    }
-    case 'idle':
-    default:
-      // All booleans already cleared above.
-      break;
+    render(inst);
   }
+}
+
+function schedule(): void {
+  if (!frame && !document.hidden) frame = requestAnimationFrame(tick);
+}
+
+function scheduleBlink(inst: Instance): void {
+  inst.blinkTimer = window.setTimeout(() => {
+    if (!document.hidden && !reduced()) {
+      inst.el.dataset.blink = '';
+      window.setTimeout(() => delete inst.el.dataset.blink, 140);
+    }
+    scheduleBlink(inst);
+  }, 3000 + Math.random() * 3000);
+}
+
+function setTemp(inst: Instance, mood: Mood | null, ms?: number): void {
+  window.clearTimeout(inst.tempTimer);
+  inst.temp = mood;
+  if (mood && ms) {
+    inst.tempTimer = window.setTimeout(() => {
+      inst.temp = null;
+      render(inst);
+    }, ms);
+  }
+  render(inst);
+}
+
+function wake(): void {
+  lastActivity = Date.now();
+  for (const inst of instances) if (inst.temp === 'tidur') setTemp(inst, null);
+}
+
+function bindInteractive(inst: Instance): void {
+  const el = inst.el;
+  el.addEventListener('pointerdown', (e) => {
+    wake();
+    el.setPointerCapture?.(e.pointerId);
+    el.classList.remove('sw-release');
+    inst.drag = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
+  });
+  el.addEventListener('pointermove', (e) => {
+    const d = inst.drag;
+    if (!d || d.id !== e.pointerId || reduced()) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) > 6) {
+      d.moved = true;
+      el.dataset.dragging = '';
+    }
+    if (d.moved) {
+      el.style.transform = `translate(${dx}px, ${dy}px) rotate(${(dx * 0.04).toFixed(2)}deg) scale(0.97, 1.05)`;
+      render(inst);
+    }
+  });
+  const end = (e: PointerEvent) => {
+    const d = inst.drag;
+    if (!d || d.id !== e.pointerId) return;
+    inst.drag = null;
+    delete el.dataset.dragging;
+    if (d.moved) {
+      el.classList.add('sw-release');
+      el.style.transform = '';
+      render(inst);
+    } else if (e.type === 'pointerup') {
+      setTemp(inst, 'senang', TAP_HAPPY_MS);
+    }
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+
+function init(): void {
+  document.querySelectorAll<HTMLElement>('[data-sobi]').forEach((el) => {
+    if (el.dataset.sobiReady) return;
+    el.dataset.sobiReady = 'true';
+    const inst: Instance = {
+      el,
+      base: (el.dataset.mood as Mood) || 'netral',
+      temp: null,
+      look: { x: 0, y: 0 },
+      drag: null,
+    };
+    instances.push(inst);
+    scheduleBlink(inst);
+    if (el.dataset.interactive === 'true') bindInteractive(inst);
+    render(inst);
+  });
 }
 
 function applyState(state: SobiState): void {
-  if (_registry.length === 0) {
-    // Queue the request; will be applied once the first Rive instance loads.
-    _pendingState = state;
-    return;
-  }
-
-  // Drive every registered instance.
-  for (const inputs of _registry) {
-    applyStateToInputs(inputs, state);
-  }
-
-  // Update speech bubble if the launcher registered its updater.
-  const bubbleText: Record<SobiState, string> = {
-    idle: 'Siap membantu!',
-    greeting: 'Halo, warga!',
-    listening: 'Sobi mendengarkan...',
-    thinking: 'Sobi sedang berpikir...',
-    speaking: '...',
-    success: 'Berhasil!',
-    error: 'Maaf, ada kendala.',
-  };
-
+  appMood = STATE_TO_MOOD[state] === 'netral' ? null : STATE_TO_MOOD[state];
+  wake();
+  for (const inst of instances) render(inst);
   if (typeof window.__sobiUpdateBubble === 'function') {
-    window.__sobiUpdateBubble(bubbleText[state] ?? 'Siap membantu!');
+    window.__sobiUpdateBubble(BUBBLE_TEXT[state] ?? BUBBLE_TEXT.idle);
   }
 }
 
-/**
- * Called by each Sobi.astro instance once its Rive has loaded and inputs are
- * available. Replays any pending state that arrived before the first load.
- */
-export function registerSobiInputs(inputs: RiveInput[]): void {
-  _registry.push(inputs);
-  if (_pendingState !== null) {
-    const queued = _pendingState;
-    _pendingState = null;
-    // Apply to the newly registered instance (others already received it via
-    // applyState at registration time or had no pending state).
-    applyStateToInputs(inputs, queued);
-  }
-}
-
-// Attach to window so Task 11 (and the browser console) can call it.
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && !window.setSobiState) {
   window.setSobiState = applyState;
-
   window.addEventListener('sobi:state', (e: Event) => {
     const detail = (e as CustomEvent<SobiState>).detail;
     if (detail) applyState(detail);
   });
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
+      wake();
+      schedule();
+    },
+    { passive: true },
+  );
+  window.addEventListener('scroll', () => schedule(), { passive: true });
+  document.addEventListener('visibilitychange', () => schedule());
+  window.setInterval(() => {
+    if (document.hidden || appMood || Date.now() - lastActivity < SLEEP_AFTER_MS) return;
+    for (const inst of instances) {
+      if (inst.el.dataset.interactive === 'true' && !inst.temp && !inst.drag) setTemp(inst, 'tidur');
+    }
+  }, 1000);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  document.addEventListener('astro:page-load', init);
 }
 
 // TypeScript global augmentation so window.setSobiState / window.__sobiUpdateBubble are typed.
