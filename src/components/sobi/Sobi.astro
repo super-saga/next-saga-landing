@@ -1,23 +1,167 @@
 ---
-// Static PNG mascot (the Rive animation looked off, so we use the illustration).
-// Keeps the same props API (size, class, id) as before so all call sites are unchanged.
+// Sobi v2 "Rumah · Cerobong": inline SVG mascot, animated with CSS and driven
+// by sobi.ts (follow pointer, blink, tap, drag, sleep, app states). Same props
+// as before (size, class, id) so all call sites stay unchanged.
 interface Props {
   size?: number;
   class?: string;
   id?: string;
+  /** Tap / drag / sleep. Defaults on for 64 px and up; off inside buttons. */
+  interactive?: boolean;
+  mood?: 'netral' | 'mendengar' | 'berpikir' | 'bicara' | 'senang' | 'tidur' | 'bingung';
 }
 
-const { size = 96, class: className = '', id } = Astro.props;
+const { size = 96, class: className = '', id, interactive = size >= 64, mood = 'netral' } = Astro.props;
+// Small sizes: crop to the house and drop shadow + effects.
+const compact = size <= 56;
+const viewBox = compact ? '26 22 148 148' : '0 0 200 200';
 ---
 
-<img
-  src="/mascots/sobi.png"
-  alt="Sobi, asisten Sahabat Warga"
-  class:list={['sobi-mascot object-contain', className]}
+<span
+  class:list={['sobi-mascot', className]}
+  data-sobi
+  data-mood={mood}
+  data-interactive={interactive ? 'true' : 'false'}
+  data-compact={compact ? 'true' : 'false'}
   style={`width:${size}px;height:${size}px;`}
-  width={size}
-  height={size}
-  loading="eager"
-  decoding="async"
+  role="img"
+  aria-label="Sobi, asisten Sahabat Warga"
   {id}
-/>
+>
+  <svg viewBox={viewBox} width={size} height={size} aria-hidden="true" focusable="false">
+    <ellipse class="sw-shadow" cx="100" cy="188" rx="44" ry="6" fill="#14261E" opacity="0.12"></ellipse>
+    <g class="sw-hop">
+      <g class="sw-breath">
+        <g class="sw-head">
+          <rect class="sw-foot" x="68" y="146" width="22" height="18" rx="7" fill="#08664C"></rect>
+          <rect class="sw-foot" x="110" y="146" width="22" height="18" rx="7" fill="#08664C"></rect>
+          <rect x="126" y="42" width="16" height="32" rx="3" fill="#08664C"></rect>
+          <polygon points="100,44 156,86 156,150 44,150 44,86" fill="#0E9F76" stroke="#0E9F76" stroke-width="12" stroke-linejoin="round"></polygon>
+          <polyline points="34,92 100,42 166,92" fill="none" stroke="#08664C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+          {[78, 122].map((x) => (
+            <g transform={`translate(${x} 108)`}>
+              <g class="sw-eye">
+                <rect x="-13" y="-14" width="26" height="28" rx="6" fill="#F7F4EC"></rect>
+                <g class="sw-pupil">
+                  <circle r="7" fill="#14261E"></circle>
+                  <circle cx="-2.5" cy="-2.5" r="2.2" fill="#F7F4EC"></circle>
+                </g>
+              </g>
+              <path class="sw-happy" d="M-11 5 Q0 -9 11 5" fill="none" stroke="#F7F4EC" stroke-width="6" stroke-linecap="round"></path>
+              <path class="sw-sleep" d="M-11 1 Q0 7 11 1" fill="none" stroke="#F7F4EC" stroke-width="5" stroke-linecap="round"></path>
+            </g>
+          ))}
+          <ellipse class="sw-cheek" cx="62" cy="129" rx="8" ry="5" fill="#F4C44E" opacity="0.6"></ellipse>
+          <ellipse class="sw-cheek" cx="138" cy="129" rx="8" ry="5" fill="#F4C44E" opacity="0.6"></ellipse>
+
+          <g transform="translate(100 135)" fill="none" stroke="#14261E" stroke-width="4.5" stroke-linecap="round">
+            <path class="m-netral" d="M-10 0 Q0 8 10 0"></path>
+            <ellipse class="m-o" cx="0" cy="1" rx="5" ry="5.5" fill="#14261E" stroke="none"></ellipse>
+            <path class="m-think" d="M-7 3 L7 0"></path>
+            <ellipse class="m-talk" cx="0" cy="1" rx="8" ry="6" fill="#14261E" stroke="none"></ellipse>
+            <path class="m-happy" d="M-13 -2 Q0 15 13 -2 Z" fill="#14261E" stroke-width="2" stroke-linejoin="round"></path>
+            <path class="m-sleep" d="M-5 0 Q0 3 5 0" stroke-width="4"></path>
+            <path class="m-confused" d="M-11 2 Q-5.5 -4 0 2 Q5.5 8 11 2"></path>
+          </g>
+
+          <circle class="sw-glow" cx="134" cy="36" r="17" fill="#F4C44E"></circle>
+          <circle class="sw-lamp" cx="134" cy="36" r="9" stroke="#08664C" stroke-width="3"></circle>
+        </g>
+      </g>
+      <g class="sw-fx sw-fx-think" fill="#08664C">
+        <circle cx="156" cy="30" r="3.5"></circle>
+        <circle cx="168" cy="20" r="4.5"></circle>
+        <circle cx="182" cy="11" r="5.5"></circle>
+      </g>
+      <g class="sw-fx sw-fx-listen" fill="none" stroke="#F4C44E" stroke-width="4" stroke-linecap="round">
+        <path d="M174 84 Q182 98 174 112"></path>
+        <path d="M184 76 Q196 98 184 120"></path>
+        <path d="M26 84 Q18 98 26 112"></path>
+        <path d="M16 76 Q4 98 16 120"></path>
+      </g>
+      <g class="sw-fx sw-fx-sleep" fill="#08664C" font-weight="800" font-family="inherit">
+        <text x="148" y="38" font-size="16">z</text>
+        <text x="162" y="22" font-size="22">Z</text>
+      </g>
+      <text class="sw-fx sw-fx-confused" x="160" y="42" font-size="30" font-weight="800" fill="#08664C" font-family="inherit">?</text>
+    </g>
+  </svg>
+</span>
+
+<style is:global>
+  .sobi-mascot { display: inline-block; line-height: 0; flex-shrink: 0; -webkit-user-select: none; user-select: none; }
+  .sobi-mascot svg { overflow: visible; display: block; }
+  .sobi-mascot[data-interactive='true'] { cursor: grab; touch-action: none; }
+  .sobi-mascot[data-dragging] { cursor: grabbing; }
+  .sobi-mascot.sw-release { transition: transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  .sobi-mascot .sw-head {
+    transform-origin: 100px 110px;
+    transform: translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 3px)) rotate(calc(var(--lx, 0) * 3deg + var(--tilt, 0deg)));
+    transition: transform 120ms ease-out;
+  }
+  .sobi-mascot .sw-pupil { transform: translate(calc(var(--lx, 0) * 6px), calc(var(--ly, 0) * 6px)); transition: transform 90ms; }
+  .sobi-mascot .sw-eye { transform-box: fill-box; transform-origin: center; transition: transform 70ms; }
+  .sobi-mascot[data-mood='mendengar'] .sw-eye,
+  .sobi-mascot[data-mood='kaget'] .sw-eye { transform: scaleY(1.12); }
+  .sobi-mascot[data-mood='kaget'] .sw-pupil circle:first-child { r: 5px; }
+  .sobi-mascot[data-sobi][data-blink] .sw-eye { transform: scaleY(0.1); }
+  .sobi-mascot[data-mood='mendengar'] { --tilt: 4deg; }
+  .sobi-mascot[data-mood='bingung'] { --tilt: -8deg; }
+  .sobi-mascot[data-mood='senang'] .sw-foot,
+  .sobi-mascot[data-mood='kaget'] .sw-foot { transform: translateY(-4px); }
+
+  /* Parts per mood. */
+  .sobi-mascot .m-o, .sobi-mascot .m-think, .sobi-mascot .m-talk, .sobi-mascot .m-happy,
+  .sobi-mascot .m-sleep, .sobi-mascot .m-confused, .sobi-mascot .sw-happy, .sobi-mascot .sw-sleep,
+  .sobi-mascot .sw-cheek, .sobi-mascot .sw-glow, .sobi-mascot .sw-fx { display: none; }
+  .sobi-mascot:not([data-mood='netral']) .m-netral { display: none; }
+  .sobi-mascot[data-mood='mendengar'] .m-o, .sobi-mascot[data-mood='kaget'] .m-o,
+  .sobi-mascot[data-mood='berpikir'] .m-think, .sobi-mascot[data-mood='bicara'] .m-talk,
+  .sobi-mascot[data-mood='senang'] .m-happy, .sobi-mascot[data-mood='tidur'] .m-sleep,
+  .sobi-mascot[data-mood='bingung'] .m-confused { display: inline; }
+  .sobi-mascot[data-mood='senang'] .sw-eye, .sobi-mascot[data-mood='tidur'] .sw-eye { display: none; }
+  .sobi-mascot[data-mood='senang'] .sw-happy, .sobi-mascot[data-mood='senang'] .sw-cheek,
+  .sobi-mascot[data-mood='tidur'] .sw-sleep { display: inline; }
+
+  /* Kuning Lampu: only while Sobi is working or happy. */
+  .sobi-mascot .sw-lamp { fill: #e4dcc8; }
+  .sobi-mascot .sw-glow { opacity: 0.3; }
+  .sobi-mascot[data-mood='mendengar'] .sw-lamp, .sobi-mascot[data-mood='berpikir'] .sw-lamp,
+  .sobi-mascot[data-mood='bicara'] .sw-lamp, .sobi-mascot[data-mood='senang'] .sw-lamp { fill: #f4c44e; }
+  .sobi-mascot[data-mood='mendengar'] .sw-glow, .sobi-mascot[data-mood='berpikir'] .sw-glow,
+  .sobi-mascot[data-mood='bicara'] .sw-glow, .sobi-mascot[data-mood='senang'] .sw-glow { display: inline; }
+  .sobi-mascot[data-mood='tidur'] .sw-lamp, .sobi-mascot[data-mood='bingung'] .sw-lamp { fill: #b8b19f; }
+
+  .sobi-mascot[data-compact='false'][data-mood='berpikir'] .sw-fx-think,
+  .sobi-mascot[data-compact='false'][data-mood='mendengar'] .sw-fx-listen,
+  .sobi-mascot[data-compact='false'][data-mood='tidur'] .sw-fx-sleep,
+  .sobi-mascot[data-compact='false'][data-mood='bingung'] .sw-fx-confused { display: inline; }
+  .sobi-mascot[data-compact='true'] .sw-shadow { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sobi-mascot .sw-breath { animation: sw-breath 3s ease-in-out infinite; }
+    .sobi-mascot[data-mood='tidur'] .sw-breath { animation-duration: 5s; }
+    .sobi-mascot[data-mood='senang'] .sw-hop { animation: sw-hop 0.5s ease-in-out infinite; }
+    .sobi-mascot[data-mood='berpikir'] .sw-lamp { animation: sw-pulse-lamp 0.7s ease-in-out infinite; }
+    .sobi-mascot .sw-glow { animation: sw-glow 1.4s ease-in-out infinite; }
+    .sobi-mascot .m-talk { transform-box: fill-box; transform-origin: center; animation: sw-talk 0.9s linear infinite; }
+    .sobi-mascot .sw-fx-think circle, .sobi-mascot .sw-fx-listen path { animation: sw-pulse 1.2s ease-in-out infinite; }
+    .sobi-mascot .sw-fx-think circle:nth-child(2), .sobi-mascot .sw-fx-listen path:nth-child(even) { animation-delay: 0.2s; }
+    .sobi-mascot .sw-fx-think circle:nth-child(3) { animation-delay: 0.4s; }
+    .sobi-mascot .sw-fx-sleep text { animation: sw-fade 2.4s ease-in-out infinite; }
+    .sobi-mascot .sw-fx-sleep text:nth-child(2) { animation-delay: 0.8s; }
+  }
+  @keyframes sw-breath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+  @keyframes sw-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes sw-pulse-lamp { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes sw-glow { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.45; } }
+  @keyframes sw-talk { 0% { transform: scaleY(0.3); } 25% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } 75% { transform: scaleY(0.9); } 100% { transform: scaleY(0.3); } }
+  @keyframes sw-pulse { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+  @keyframes sw-fade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+</style>
+
+<script>
+  import './sobi.ts';
+</script>
