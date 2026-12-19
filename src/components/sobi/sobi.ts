@@ -1,8 +1,8 @@
 /**
- * Sobi state controller (v2, inline SVG; no Rive).
+ * Sobi state controller (v3 "Atap Topi", inline SVG; no Rive).
  *
  * Every element rendered by Sobi.astro ([data-sobi]) is driven from here:
- *   - eyes and head follow the pointer (one shared listener + rAF),
+ *   - eyes and body follow the pointer (one shared listener + rAF),
  *   - each Sobi blinks on its own every 3–6 s,
  *   - interactive Sobi: tap = happy 1.4 s, drag = lifted (kaget) and springs
  *     back, falls asleep after 15 s without activity,
@@ -25,15 +25,25 @@ export type SobiState =
   | 'success'
   | 'error';
 
-type Mood = 'netral' | 'mendengar' | 'berpikir' | 'bicara' | 'senang' | 'tidur' | 'bingung' | 'kaget';
+type Mood =
+  | 'netral'
+  | 'mendengar'
+  | 'berpikir'
+  | 'bicara'
+  | 'senang'
+  | 'tidur'
+  | 'bingung'
+  | 'kaget'
+  | 'salam'
+  | 'rayakan';
 
 const STATE_TO_MOOD: Record<SobiState, Mood> = {
   idle: 'netral',
-  greeting: 'senang',
+  greeting: 'salam',
   listening: 'mendengar',
   thinking: 'berpikir',
   speaking: 'bicara',
-  success: 'senang',
+  success: 'rayakan',
   error: 'bingung',
 };
 
@@ -79,8 +89,8 @@ function render(inst: Instance): void {
   const mood = moodOf(inst);
   if (inst.el.dataset.mood !== mood) inst.el.dataset.mood = mood;
   let { x, y } = inst.look;
-  if (mood === 'berpikir') ({ x, y } = { x: 0.7, y: -0.85 });
-  if (mood === 'tidur') ({ x, y } = { x: 0, y: 0.2 });
+  // berpikir looks up via CSS; asleep looks nowhere.
+  if (mood === 'tidur') ({ x, y } = { x: 0, y: 0 });
   inst.el.style.setProperty('--lx', x.toFixed(3));
   inst.el.style.setProperty('--ly', y.toFixed(3));
 }
