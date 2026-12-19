@@ -1,20 +1,29 @@
 ---
-// Sobi v2 "Rumah · Cerobong": inline SVG mascot, animated with CSS and driven
-// by sobi.ts (follow pointer, blink, tap, drag, sleep, app states). Same props
-// as before (size, class, id) so all call sites stay unchanged.
+// Sobi v3 "Atap Topi": the logo with its roof lifted off as a Hijau Tua hat
+// over a speech-bubble body. Inline SVG on the 256 logo grid, animated with
+// CSS and driven by sobi.ts (follow pointer, blink, tap, drag, sleep, app
+// states). Same props as before (size, class, id) so call sites stay unchanged.
 interface Props {
   size?: number;
   class?: string;
   id?: string;
   /** Tap / drag / sleep. Defaults on for 64 px and up; off inside buttons. */
   interactive?: boolean;
-  mood?: 'netral' | 'mendengar' | 'berpikir' | 'bicara' | 'senang' | 'tidur' | 'bingung';
+  mood?: 'netral' | 'mendengar' | 'berpikir' | 'bicara' | 'senang' | 'tidur' | 'bingung' | 'kaget' | 'salam' | 'rayakan';
 }
 
 const { size = 96, class: className = '', id, interactive = size >= 64, mood = 'netral' } = Astro.props;
-// Small sizes: crop to the house and drop shadow + effects.
+// Small sizes: avatar crop, no arms, shadow or effects.
 const compact = size <= 56;
-const viewBox = compact ? '26 22 148 148' : '0 0 200 200';
+const viewBox = compact ? '10 7 236 236' : '0 0 256 256';
+const eyes = [
+  { x: 100, lid: 'M-19 1.7L19 -6.8L19 -20L-19 -20Z' },
+  { x: 156, lid: 'M-19 -6.8L19 1.7L19 -20L-19 -20Z' },
+];
+const confetti = [
+  [40, 60, '#F4C44E'], [216, 50, '#0E9F76'], [60, 20, '#08664C'],
+  [196, 10, '#F4C44E'], [24, 110, '#0E9F76'], [232, 100, '#08664C'],
+] as const;
 ---
 
 <span
@@ -29,62 +38,83 @@ const viewBox = compact ? '26 22 148 148' : '0 0 200 200';
   {id}
 >
   <svg viewBox={viewBox} width={size} height={size} aria-hidden="true" focusable="false">
-    <ellipse class="sw-shadow" cx="100" cy="188" rx="44" ry="6" fill="#14261E" opacity="0.12"></ellipse>
-    <g class="sw-hop">
-      <g class="sw-breath">
-        <g class="sw-head">
-          <rect class="sw-foot" x="68" y="146" width="22" height="18" rx="7" fill="#08664C"></rect>
-          <rect class="sw-foot" x="110" y="146" width="22" height="18" rx="7" fill="#08664C"></rect>
-          <rect x="126" y="42" width="16" height="32" rx="3" fill="#08664C"></rect>
-          <polygon points="100,44 156,86 156,150 44,150 44,86" fill="#0E9F76" stroke="#0E9F76" stroke-width="12" stroke-linejoin="round"></polygon>
-          <polyline points="34,92 100,42 166,92" fill="none" stroke="#08664C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></polyline>
+    <ellipse class="sw-shadow" cx="128" cy="232" rx="70" ry="7" fill="#14261E" opacity="0.12"></ellipse>
+    <g class="sw-follow">
+      <g class="sw-pose">
+        <g class="sw-breath">
+          <g class="sw-arm sw-arm-l"><rect x="30" y="142" width="30" height="16" rx="8" fill="#08664C"></rect></g>
+          <g class="sw-arm sw-arm-r"><rect x="196" y="142" width="30" height="16" rx="8" fill="#08664C"></rect></g>
+          <path
+            d="M52 120Q52 104 68 104L188 104Q204 104 204 120L204 160A28 28 0 0 1 176 188L102 188A6 6 0 0 0 98.3 189.3L64.9 215.6A8 8 0 0 1 52 209.3Z"
+            fill="#0E9F76"></path>
 
-          {[78, 122].map((x) => (
-            <g transform={`translate(${x} 108)`}>
+          {eyes.map(({ x, lid }, i) => (
+            <g transform={`translate(${x} 136)`}>
               <g class="sw-eye">
-                <rect x="-13" y="-14" width="26" height="28" rx="6" fill="#F7F4EC"></rect>
-                <g class="sw-pupil">
-                  <circle r="7" fill="#14261E"></circle>
-                  <circle cx="-2.5" cy="-2.5" r="2.2" fill="#F7F4EC"></circle>
+                <circle class="sw-white" r="17" fill="#F7F4EC"></circle>
+                <g class="sw-look">
+                  <g class="sw-pupil">
+                    <circle r="8.5" fill="#14261E"></circle>
+                    <circle cx="2.98" cy="-3.23" r="2.72" fill="#fff"></circle>
+                  </g>
                 </g>
               </g>
-              <path class="sw-happy" d="M-11 5 Q0 -9 11 5" fill="none" stroke="#F7F4EC" stroke-width="6" stroke-linecap="round"></path>
-              <path class="sw-sleep" d="M-11 1 Q0 7 11 1" fill="none" stroke="#F7F4EC" stroke-width="5" stroke-linecap="round"></path>
+              <path class="sw-lid" d={lid} fill="#0E9F76"></path>
+              {i === 1 && (
+                <path class="sw-brow" d="M-13.6 -26.35Q0 -34 15.3 -24.65" fill="none" stroke="#14261E" stroke-width="4.9" stroke-linecap="round"></path>
+              )}
+              <path class="sw-happy" d="M-13.6 4.25Q0 -11.05 13.6 4.25" fill="none" stroke="#14261E" stroke-width="6.12" stroke-linecap="round"></path>
+              <path class="sw-sleep" d="M-13.6 -1.7Q0 13.6 13.6 -1.7" fill="none" stroke="#14261E" stroke-width="6.12" stroke-linecap="round"></path>
             </g>
           ))}
-          <ellipse class="sw-cheek" cx="62" cy="129" rx="8" ry="5" fill="#F4C44E" opacity="0.6"></ellipse>
-          <ellipse class="sw-cheek" cx="138" cy="129" rx="8" ry="5" fill="#F4C44E" opacity="0.6"></ellipse>
+          <circle class="sw-cheek" cx="82" cy="160" r="8" fill="#F4C44E" opacity="0.55"></circle>
+          <circle class="sw-cheek" cx="174" cy="160" r="8" fill="#F4C44E" opacity="0.55"></circle>
 
-          <g transform="translate(100 135)" fill="none" stroke="#14261E" stroke-width="4.5" stroke-linecap="round">
-            <path class="m-netral" d="M-10 0 Q0 8 10 0"></path>
-            <ellipse class="m-o" cx="0" cy="1" rx="5" ry="5.5" fill="#14261E" stroke="none"></ellipse>
-            <path class="m-think" d="M-7 3 L7 0"></path>
-            <ellipse class="m-talk" cx="0" cy="1" rx="8" ry="6" fill="#14261E" stroke="none"></ellipse>
-            <path class="m-happy" d="M-13 -2 Q0 15 13 -2 Z" fill="#14261E" stroke-width="2" stroke-linejoin="round"></path>
-            <path class="m-sleep" d="M-5 0 Q0 3 5 0" stroke-width="4"></path>
-            <path class="m-confused" d="M-11 2 Q-5.5 -4 0 2 Q5.5 8 11 2"></path>
+          <g fill="none" stroke="#14261E" stroke-width="4" stroke-linecap="round">
+            <path class="m-netral" d="M120.2 158Q128 168.4 135.8 158"></path>
+            <g class="m-happy" stroke="none">
+              <path d="M115 154.75Q128 154.1 141 154.75Q139.7 172.3 128 172.3Q116.3 172.3 115 154.75Z" fill="#14261E"></path>
+              <path d="M122.15 169.05Q128 163.2 133.85 169.05Q128 172.56 122.15 169.05Z" fill="#E8826B"></path>
+            </g>
+            <path class="m-think" d="M121.5 160.6L135.8 157.35"></path>
+            <ellipse class="m-talk" cx="128" cy="161.9" rx="7.15" ry="9.75" fill="#14261E" stroke="none"></ellipse>
+            <ellipse class="m-kaget" cx="128" cy="162.55" rx="5.85" ry="7.8" fill="#14261E" stroke="none"></ellipse>
+            <ellipse class="m-o" cx="128" cy="161.9" rx="3.9" ry="4.94" fill="#14261E" stroke="none"></ellipse>
+            <path class="m-sad" d="M120.2 165.8Q128 156.7 135.8 165.8"></path>
+            <ellipse class="m-sleep" cx="128" cy="161.9" rx="3.25" ry="3.9" fill="#14261E" stroke="none"></ellipse>
           </g>
 
-          <circle class="sw-glow" cx="134" cy="36" r="17" fill="#F4C44E"></circle>
-          <circle class="sw-lamp" cx="134" cy="36" r="9" stroke="#08664C" stroke-width="3"></circle>
+          <g class="sw-hat">
+            <path d="M128 32L44 104L212 104Z" fill="#08664C" stroke="#08664C" stroke-width="14" stroke-linejoin="round"></path>
+          </g>
+          <g class="sw-arm-salam"><rect x="192" y="142" width="66" height="16" rx="8" fill="#08664C"></rect></g>
         </g>
       </g>
-      <g class="sw-fx sw-fx-think" fill="#08664C">
-        <circle cx="156" cy="30" r="3.5"></circle>
-        <circle cx="168" cy="20" r="4.5"></circle>
-        <circle cx="182" cy="11" r="5.5"></circle>
-      </g>
-      <g class="sw-fx sw-fx-listen" fill="none" stroke="#F4C44E" stroke-width="4" stroke-linecap="round">
-        <path d="M174 84 Q182 98 174 112"></path>
-        <path d="M184 76 Q196 98 184 120"></path>
-        <path d="M26 84 Q18 98 26 112"></path>
-        <path d="M16 76 Q4 98 16 120"></path>
-      </g>
-      <g class="sw-fx sw-fx-sleep" fill="#08664C" font-weight="800" font-family="inherit">
-        <text x="148" y="38" font-size="16">z</text>
-        <text x="162" y="22" font-size="22">Z</text>
-      </g>
-      <text class="sw-fx sw-fx-confused" x="160" y="42" font-size="30" font-weight="800" fill="#08664C" font-family="inherit">?</text>
+    </g>
+
+    <g class="sw-fx sw-fx-think" fill="#08664C">
+      <circle cx="212" cy="60" r="5"></circle>
+      <circle cx="224" cy="46" r="7"></circle>
+      <circle cx="236" cy="32" r="10"></circle>
+    </g>
+    <g class="sw-fx sw-fx-listen" fill="none" stroke="#08664C" stroke-width="4" stroke-linecap="round">
+      <path d="M218 103Q226 112 218 121"></path>
+      <path d="M228 96Q240 112 228 128"></path>
+      <path d="M38 103Q30 112 38 121"></path>
+      <path d="M28 96Q16 112 28 128"></path>
+    </g>
+    <g class="sw-fx sw-fx-sleep" fill="none" stroke="#08664C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M204 72h10l-10 10h10"></path>
+      <path d="M214 52h14l-14 14h14"></path>
+      <path d="M226 30h18l-18 18h18"></path>
+    </g>
+    <text class="sw-fx sw-fx-confused" x="212" y="70" font-size="40" font-weight="800" fill="#08664C" font-family="inherit">?</text>
+    <g class="sw-fx sw-fx-confetti">
+      {confetti.map(([x, y, c]) => (
+        <g transform={`translate(${x} ${y})`}>
+          <rect x="-8" y="-4.5" width="16" height="9" rx="3" fill={c}></rect>
+        </g>
+      ))}
     </g>
   </svg>
 </span>
@@ -96,70 +126,110 @@ const viewBox = compact ? '26 22 148 148' : '0 0 200 200';
   .sobi-mascot[data-dragging] { cursor: grabbing; }
   .sobi-mascot.sw-release { transition: transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-  .sobi-mascot .sw-head {
-    transform-origin: 100px 110px;
-    transform: translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 3px)) rotate(calc(var(--lx, 0) * 3deg + var(--tilt, 0deg)));
-    transition: transform 120ms ease-out;
+  /* Pose per mood, set as variables and read by the parts below. */
+  .sobi-mascot {
+    --dy: 0px; --rot: 0deg; --sx: 1; --sy: 1;
+    --hy: 0px; --hr: 0deg; --al: 20deg; --ar: -20deg;
+    --eye: 1; --pupil: 1; --px: calc(var(--lx, 0) * 7.14px); --py: calc(var(--ly, 0) * 7.14px);
   }
-  .sobi-mascot .sw-pupil { transform: translate(calc(var(--lx, 0) * 6px), calc(var(--ly, 0) * 6px)); transition: transform 90ms; }
+  .sobi-mascot[data-mood='mendengar'] { --rot: 3deg; --hy: -4px; --hr: -6deg; --al: 30deg; --ar: -30deg; --eye: 1.08; --pupil: 0.88; }
+  .sobi-mascot[data-mood='berpikir'] { --rot: -6deg; --hy: -2px; --hr: 10deg; --ar: -150deg; --px: 5.95px; --py: -6.8px; }
+  .sobi-mascot[data-mood='bicara'] { --al: 40deg; }
+  .sobi-mascot[data-mood='senang'] { --dy: -6px; --hy: -8px; --hr: -8deg; --al: 60deg; --ar: -60deg; }
+  .sobi-mascot[data-mood='tidur'] { --rot: 4deg; --sx: 1.02; --sy: 0.97; --hy: 22px; --hr: 3deg; --al: 5deg; --ar: -5deg; }
+  .sobi-mascot[data-mood='bingung'] { --rot: 3deg; --sx: 1.03; --sy: 0.95; --hy: 8px; --hr: -4deg; --al: 5deg; --ar: -5deg; --py: 5.95px; }
+  .sobi-mascot[data-mood='kaget'] { --dy: -8px; --sx: 0.95; --sy: 1.07; --hy: -34px; --hr: 6deg; --al: 120deg; --ar: -120deg; --eye: 1.18; --pupil: 0.72; }
+  .sobi-mascot[data-mood='salam'] { --rot: -4deg; --hy: -16px; --hr: -12deg; --al: 15deg; }
+  .sobi-mascot[data-mood='rayakan'] { --dy: -10px; --hy: -46px; --hr: -6deg; --al: 140deg; --ar: -140deg; }
+
+  .sobi-mascot .sw-follow { transform: translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 2px)); transition: transform 120ms ease-out; }
+  .sobi-mascot .sw-pose {
+    transform-origin: 128px 188px;
+    transform: translateY(var(--dy)) rotate(var(--rot)) scale(var(--sx), var(--sy));
+    transition: transform 160ms ease-out;
+  }
+  .sobi-mascot .sw-breath { transform-origin: 128px 188px; }
+  .sobi-mascot .sw-arm-l { transform-origin: 54px 150px; transform: rotate(var(--al)); transition: transform 160ms ease-out; }
+  .sobi-mascot .sw-arm-r { transform-origin: 202px 150px; transform: rotate(var(--ar)); transition: transform 160ms ease-out; }
+  .sobi-mascot .sw-arm-salam { transform-origin: 200px 150px; transform: rotate(-68deg); }
+  .sobi-mascot .sw-hat { transform-origin: 128px 100px; transform: translateY(var(--hy)) rotate(var(--hr)); transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .sobi-mascot .sw-white { transform: scale(var(--eye)); transition: transform 90ms; }
+  .sobi-mascot .sw-look { transform: translate(var(--px), var(--py)); transition: transform 90ms; }
+  .sobi-mascot .sw-pupil { transform: scale(var(--pupil)); }
   .sobi-mascot .sw-eye { transform-box: fill-box; transform-origin: center; transition: transform 70ms; }
-  .sobi-mascot[data-mood='mendengar'] .sw-eye,
-  .sobi-mascot[data-mood='kaget'] .sw-eye { transform: scaleY(1.12); }
-  .sobi-mascot[data-mood='kaget'] .sw-pupil circle:first-child { r: 5px; }
-  .sobi-mascot[data-sobi][data-blink] .sw-eye { transform: scaleY(0.1); }
-  .sobi-mascot[data-mood='mendengar'] { --tilt: 4deg; }
-  .sobi-mascot[data-mood='bingung'] { --tilt: -8deg; }
-  .sobi-mascot[data-mood='senang'] .sw-foot,
-  .sobi-mascot[data-mood='kaget'] .sw-foot { transform: translateY(-4px); }
+  .sobi-mascot[data-sobi][data-blink] .sw-eye { transform: scaleY(0.08); }
 
   /* Parts per mood. */
-  .sobi-mascot .m-o, .sobi-mascot .m-think, .sobi-mascot .m-talk, .sobi-mascot .m-happy,
-  .sobi-mascot .m-sleep, .sobi-mascot .m-confused, .sobi-mascot .sw-happy, .sobi-mascot .sw-sleep,
-  .sobi-mascot .sw-cheek, .sobi-mascot .sw-glow, .sobi-mascot .sw-fx { display: none; }
+  .sobi-mascot .m-happy, .sobi-mascot .m-think, .sobi-mascot .m-talk, .sobi-mascot .m-kaget, .sobi-mascot .m-o,
+  .sobi-mascot .m-sad, .sobi-mascot .m-sleep, .sobi-mascot .sw-happy, .sobi-mascot .sw-sleep, .sobi-mascot .sw-lid,
+  .sobi-mascot .sw-brow, .sobi-mascot .sw-cheek, .sobi-mascot .sw-arm-salam, .sobi-mascot .sw-fx { display: none; }
   .sobi-mascot:not([data-mood='netral']) .m-netral { display: none; }
-  .sobi-mascot[data-mood='mendengar'] .m-o, .sobi-mascot[data-mood='kaget'] .m-o,
-  .sobi-mascot[data-mood='berpikir'] .m-think, .sobi-mascot[data-mood='bicara'] .m-talk,
-  .sobi-mascot[data-mood='senang'] .m-happy, .sobi-mascot[data-mood='tidur'] .m-sleep,
-  .sobi-mascot[data-mood='bingung'] .m-confused { display: inline; }
-  .sobi-mascot[data-mood='senang'] .sw-eye, .sobi-mascot[data-mood='tidur'] .sw-eye { display: none; }
-  .sobi-mascot[data-mood='senang'] .sw-happy, .sobi-mascot[data-mood='senang'] .sw-cheek,
-  .sobi-mascot[data-mood='tidur'] .sw-sleep { display: inline; }
-
-  /* Kuning Lampu: only while Sobi is working or happy. */
-  .sobi-mascot .sw-lamp { fill: #e4dcc8; }
-  .sobi-mascot .sw-glow { opacity: 0.3; }
-  .sobi-mascot[data-mood='mendengar'] .sw-lamp, .sobi-mascot[data-mood='berpikir'] .sw-lamp,
-  .sobi-mascot[data-mood='bicara'] .sw-lamp, .sobi-mascot[data-mood='senang'] .sw-lamp { fill: #f4c44e; }
-  .sobi-mascot[data-mood='mendengar'] .sw-glow, .sobi-mascot[data-mood='berpikir'] .sw-glow,
-  .sobi-mascot[data-mood='bicara'] .sw-glow, .sobi-mascot[data-mood='senang'] .sw-glow { display: inline; }
-  .sobi-mascot[data-mood='tidur'] .sw-lamp, .sobi-mascot[data-mood='bingung'] .sw-lamp { fill: #b8b19f; }
+  .sobi-mascot[data-mood='senang'] .m-happy, .sobi-mascot[data-mood='salam'] .m-happy, .sobi-mascot[data-mood='rayakan'] .m-happy,
+  .sobi-mascot[data-mood='berpikir'] .m-think, .sobi-mascot[data-mood='bicara'] .m-talk, .sobi-mascot[data-mood='kaget'] .m-kaget,
+  .sobi-mascot[data-mood='mendengar'] .m-o, .sobi-mascot[data-mood='bingung'] .m-sad, .sobi-mascot[data-mood='tidur'] .m-sleep { display: inline; }
+  .sobi-mascot[data-mood='senang'] .sw-eye, .sobi-mascot[data-mood='rayakan'] .sw-eye, .sobi-mascot[data-mood='tidur'] .sw-eye { display: none; }
+  .sobi-mascot[data-mood='senang'] .sw-happy, .sobi-mascot[data-mood='rayakan'] .sw-happy, .sobi-mascot[data-mood='tidur'] .sw-sleep,
+  .sobi-mascot[data-mood='bingung'] .sw-lid, .sobi-mascot[data-mood='berpikir'] .sw-brow { display: inline; }
+  /* Kuning Lampu cheeks only when happy. */
+  .sobi-mascot[data-mood='senang'] .sw-cheek, .sobi-mascot[data-mood='salam'] .sw-cheek, .sobi-mascot[data-mood='rayakan'] .sw-cheek { display: inline; }
+  .sobi-mascot[data-compact='false'][data-mood='salam'] .sw-arm-salam { display: inline; }
+  .sobi-mascot[data-mood='salam'] .sw-arm-r { display: none; }
 
   .sobi-mascot[data-compact='false'][data-mood='berpikir'] .sw-fx-think,
   .sobi-mascot[data-compact='false'][data-mood='mendengar'] .sw-fx-listen,
   .sobi-mascot[data-compact='false'][data-mood='tidur'] .sw-fx-sleep,
-  .sobi-mascot[data-compact='false'][data-mood='bingung'] .sw-fx-confused { display: inline; }
-  .sobi-mascot[data-compact='true'] .sw-shadow { display: none; }
+  .sobi-mascot[data-compact='false'][data-mood='bingung'] .sw-fx-confused,
+  .sobi-mascot[data-compact='false'][data-mood='rayakan'] .sw-fx-confetti { display: inline; }
+  .sobi-mascot[data-compact='true'] .sw-shadow, .sobi-mascot[data-compact='true'] .sw-arm { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .sobi-mascot .sw-breath { animation: sw-breath 3s ease-in-out infinite; }
-    .sobi-mascot[data-mood='tidur'] .sw-breath { animation-duration: 5s; }
-    .sobi-mascot[data-mood='senang'] .sw-hop { animation: sw-hop 0.5s ease-in-out infinite; }
-    .sobi-mascot[data-mood='berpikir'] .sw-lamp { animation: sw-pulse-lamp 0.7s ease-in-out infinite; }
-    .sobi-mascot .sw-glow { animation: sw-glow 1.4s ease-in-out infinite; }
-    .sobi-mascot .m-talk { transform-box: fill-box; transform-origin: center; animation: sw-talk 0.9s linear infinite; }
-    .sobi-mascot .sw-fx-think circle, .sobi-mascot .sw-fx-listen path { animation: sw-pulse 1.2s ease-in-out infinite; }
-    .sobi-mascot .sw-fx-think circle:nth-child(2), .sobi-mascot .sw-fx-listen path:nth-child(even) { animation-delay: 0.2s; }
-    .sobi-mascot .sw-fx-think circle:nth-child(3) { animation-delay: 0.4s; }
-    .sobi-mascot .sw-fx-sleep text { animation: sw-fade 2.4s ease-in-out infinite; }
-    .sobi-mascot .sw-fx-sleep text:nth-child(2) { animation-delay: 0.8s; }
+    .sobi-mascot .sw-breath { animation: sw-breath 2.86s ease-in-out infinite; }
+    .sobi-mascot[data-mood='tidur'] .sw-breath { animation-duration: 3.9s; }
+    .sobi-mascot[data-mood='senang'] .sw-breath { animation: sw-hop 1.05s ease-in-out infinite; }
+    .sobi-mascot[data-mood='rayakan'] .sw-breath { animation: sw-bounce 0.52s ease-in-out infinite alternate; }
+    .sobi-mascot[data-mood='senang'] .sw-pose, .sobi-mascot[data-mood='rayakan'] .sw-pose { --dy: 0px; }
+    .sobi-mascot[data-mood='bicara'] .sw-breath { animation: sw-wobble 3.1s ease-in-out infinite; }
+    .sobi-mascot[data-mood='senang'] .sw-arm-l { animation: sw-wave-l 0.52s ease-in-out infinite alternate; }
+    .sobi-mascot[data-mood='senang'] .sw-arm-r { animation: sw-wave-r 0.52s ease-in-out infinite alternate; }
+    .sobi-mascot[data-mood='rayakan'] .sw-arm-l { animation: sw-cheer-l 0.22s ease-in-out infinite alternate; }
+    .sobi-mascot[data-mood='rayakan'] .sw-arm-r { animation: sw-cheer-r 0.22s ease-in-out infinite alternate; }
+    .sobi-mascot[data-mood='bicara'] .sw-arm-l { animation: sw-talk-arm 1.57s ease-in-out infinite alternate; }
+    .sobi-mascot[data-mood='senang'] .sw-hat { animation: sw-hat-hop 1.05s ease-in-out infinite; }
+    .sobi-mascot[data-mood='rayakan'] .sw-hat { animation: sw-hat-party 1.05s ease-in-out infinite; }
+    .sobi-mascot[data-mood='salam'] .sw-hat { animation: sw-hat-tip 1.57s ease-in-out infinite; }
+    .sobi-mascot[data-mood='salam'] .sw-arm-salam { animation: sw-salam-arm 1.57s ease-in-out infinite; }
+    .sobi-mascot[data-mood='bicara'] .sw-hat { animation: sw-hat-bob 0.35s ease-in-out infinite alternate; }
+    .sobi-mascot[data-mood='kaget'] .sw-hat { animation: sw-hat-jitter 0.16s linear infinite alternate; }
+    .sobi-mascot .m-talk { transform-box: fill-box; transform-origin: center; animation: sw-talk 0.7s linear infinite; }
+    .sobi-mascot .sw-fx-think circle, .sobi-mascot .sw-fx-listen path { animation: sw-pulse 1.57s ease-in-out infinite; }
+    .sobi-mascot .sw-fx-think circle:nth-child(2), .sobi-mascot .sw-fx-listen path:nth-child(even) { animation-delay: 0.25s; }
+    .sobi-mascot .sw-fx-think circle:nth-child(3) { animation-delay: 0.5s; }
+    .sobi-mascot .sw-fx-sleep path { animation: sw-zzz 2.86s ease-in-out infinite; }
+    .sobi-mascot .sw-fx-sleep path:nth-child(2) { animation-delay: 0.95s; }
+    .sobi-mascot .sw-fx-sleep path:nth-child(3) { animation-delay: 1.9s; }
+    .sobi-mascot .sw-fx-confetti rect { transform-box: fill-box; transform-origin: center; animation: sw-confetti 1.25s linear infinite; }
+    .sobi-mascot .sw-fx-confetti g:nth-child(2n) rect { animation-delay: -0.4s; }
+    .sobi-mascot .sw-fx-confetti g:nth-child(3n) rect { animation-delay: -0.8s; }
   }
-  @keyframes sw-breath { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
-  @keyframes sw-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  @keyframes sw-pulse-lamp { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-  @keyframes sw-glow { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.45; } }
-  @keyframes sw-talk { 0% { transform: scaleY(0.3); } 25% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } 75% { transform: scaleY(0.9); } 100% { transform: scaleY(0.3); } }
-  @keyframes sw-pulse { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
-  @keyframes sw-fade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+  @keyframes sw-breath { 0%, 100% { transform: scale(1.009, 0.985); } 50% { transform: scale(0.991, 1.015); } }
+  @keyframes sw-hop { 0%, 50%, 100% { transform: translateY(0); } 25% { transform: translateY(-16px) scale(0.97, 1.05); } }
+  @keyframes sw-bounce { from { transform: translateY(0); } to { transform: translateY(-20px) scale(1, 1.04); } }
+  @keyframes sw-wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  @keyframes sw-wave-l { from { transform: rotate(40deg); } to { transform: rotate(80deg); } }
+  @keyframes sw-wave-r { from { transform: rotate(-40deg); } to { transform: rotate(-80deg); } }
+  @keyframes sw-cheer-l { from { transform: rotate(128deg); } to { transform: rotate(152deg); } }
+  @keyframes sw-cheer-r { from { transform: rotate(-128deg); } to { transform: rotate(-152deg); } }
+  @keyframes sw-talk-arm { from { transform: rotate(25deg); } to { transform: rotate(55deg); } }
+  @keyframes sw-hat-hop { 0%, 50%, 100% { transform: translateY(-8px) rotate(-8deg); } 25% { transform: translateY(-22px) rotate(-8deg); } }
+  @keyframes sw-hat-party { 0%, 100% { transform: translateY(-46px) rotate(-6deg); } 25% { transform: translateY(-64px) rotate(8deg); } 50% { transform: translateY(-46px) rotate(-6deg); } 75% { transform: translateY(-64px) rotate(-20deg); } }
+  @keyframes sw-hat-tip { 0%, 50%, 100% { transform: translateY(-16px) rotate(-12deg); } 25% { transform: translateY(-24px) rotate(-16deg); } }
+  @keyframes sw-salam-arm { 0%, 50%, 100% { transform: rotate(-68deg); } 25% { transform: translateY(-5px) rotate(-68deg); } }
+  @keyframes sw-hat-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+  @keyframes sw-hat-jitter { from { transform: translateY(-34px) rotate(6deg); } to { transform: translateY(-38px) rotate(6deg); } }
+  @keyframes sw-talk { 0% { transform: scaleY(0.35); } 25% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } 75% { transform: scaleY(0.9); } 100% { transform: scaleY(0.35); } }
+  @keyframes sw-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+  @keyframes sw-zzz { 0% { opacity: 0; transform: translate(-8px, 16px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -16px); } }
+  @keyframes sw-confetti { from { opacity: 1; transform: translateY(0) rotate(0deg); } to { opacity: 0.4; transform: translateY(40px) rotate(250deg); } }
 </style>
 
 <script>
