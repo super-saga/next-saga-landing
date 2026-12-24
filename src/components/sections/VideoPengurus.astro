@@ -1,0 +1,23 @@
+---
+import Reveal from '../ui/Reveal.astro';
+import VideoPlayer from '../ui/VideoPlayer.astro';
+import { videoPengurus } from '../../data/content.id';
+---
+
+<section id="video" class="bg-white">
+  <div class="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-8 sm:py-16 xl:px-0 xl:py-[112px]">
+    <Reveal>
+      <div class="flex flex-col gap-[16px] mb-[32px] md:mb-[48px] max-w-[800px]">
+        <h2 class="font-bold text-[28px] leading-[1.2] tracking-[-0.4px] text-ink-900 md:text-[40px] md:leading-[48px] md:tracking-[-0.8px]">
+          {videoPengurus.heading}
+        </h2>
+        <p class="text-[16px] leading-[26px] md:text-[18px] md:leading-[29px] text-text-secondary font-normal">
+          {videoPengurus.body}
+        </p>
+      </div>
+    </Reveal>
+    <Reveal delay={80}>
+      <VideoPlayer name="promo-pengurus" label={videoPengurus.videoLabel} duration="0:40" />
+    </Reveal>
+  </div>
+</section>

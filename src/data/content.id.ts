@@ -108,6 +108,35 @@ export const payment: PaymentContent = {
 };
 
 // ---------------------------------------------------------------------------
+// Promo videos
+// ---------------------------------------------------------------------------
+
+export interface VideoContent {
+  heading: string;
+  body: string;
+  videoLabel: string;
+}
+
+export const videoPengurus: VideoContent = {
+  heading: "Lihat cara kerjanya dalam 40 detik.",
+  body: "Dari nagih iuran satu-satu sampai semuanya kelihatan di satu layar.",
+  videoLabel: "video Sahabat Warga untuk pengurus",
+};
+
+export interface VideoEnterpriseContent extends VideoContent {
+  cta: string;
+  waMessage: string;
+}
+
+export const videoEnterprise: VideoEnterpriseContent = {
+  heading: "Kelola apartemen atau banyak perumahan?",
+  body: "Pantau IPL, tunggakan, dan layanan penghuni semua tower dari satu dashboard.",
+  videoLabel: "video Sahabat Warga untuk developer dan pengelola apartemen",
+  cta: "Jadwalkan demo",
+  waMessage: "Halo Sahabat Warga, saya ingin jadwalkan demo untuk apartemen/perumahan yang saya kelola.",
+};
+
+// ---------------------------------------------------------------------------
 // Dual-path selector
 // ---------------------------------------------------------------------------
 
