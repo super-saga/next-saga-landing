@@ -18,6 +18,7 @@ import BlogTeaser from '../components/sections/BlogTeaser.astro';
 import Faq from '../components/sections/Faq.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
 import Footer from '../components/sections/Footer.astro';
+import { TESTIMONI_LIVE } from '../config';
 ---
 
 <Base
@@ -37,7 +38,7 @@ import Footer from '../components/sections/Footer.astro';
     <Roadmap />
     <Trust />
     <CaraKerja />
-    <Testimoni />
+    {TESTIMONI_LIVE && <Testimoni />}
     <VideoEnterprise />
     <Harga />
     <BlogTeaser />
