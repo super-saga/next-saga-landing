@@ -29,7 +29,7 @@ const wa = footer.contact.whatsapp;
         <p class="text-sm font-semibold text-[var(--color-primary)] uppercase tracking-widest mb-3">Sahabat Warga</p>
         <h1 class="text-4xl font-extrabold text-[var(--color-ink-900)] leading-tight mb-4">Kebijakan Privasi</h1>
         <p class="text-[var(--color-text-secondary)] text-base">
-          Terakhir diperbarui: Oktober 2026
+          Terakhir diperbarui: 24 Desember 2026
         </p>
       </header>
 
@@ -54,41 +54,108 @@ const wa = footer.contact.whatsapp;
         <section>
           <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">2. Data yang Kami Kumpulkan</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
-            Kami mengumpulkan informasi yang Anda berikan secara langsung maupun yang terkumpul secara otomatis:
+            Data yang kami kumpulkan bergantung pada fitur yang Anda pakai:
           </p>
           <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
-            <li><strong>Informasi akun:</strong> nama lengkap, alamat email, nomor telepon, dan alamat unit/rumah.</li>
-            <li><strong>Data keanggotaan:</strong> status warga, peran dalam lingkungan (pengurus atau warga biasa).</li>
-            <li><strong>Data transaksi:</strong> riwayat pembayaran iuran, tagihan, dan tanda terima.</li>
-            <li><strong>Konten yang Anda buat:</strong> pengumuman, laporan fasilitas, komentar, dan lampiran foto.</li>
-            <li><strong>Data teknis:</strong> alamat IP, jenis perangkat, sistem operasi, dan log penggunaan aplikasi.</li>
+            <li><strong>Informasi akun:</strong> nama, alamat email, nomor WhatsApp, foto profil, serta tanggal lahir dan jenis kelamin jika Anda mengisinya. Jika Anda masuk dengan Google, kami menerima nama dan alamat email dari akun Google Anda.</li>
+            <li><strong>Data hunian:</strong> alamat atau nomor unit, status hunian, anggota keluarga yang Anda daftarkan (nama, hubungan, nomor telepon, tanggal lahir), dan kendaraan.</li>
+            <li><strong>Data keanggotaan:</strong> komunitas yang Anda ikuti dan peran Anda, misalnya warga, pengurus, bendahara, atau satpam.</li>
+            <li><strong>Data transaksi:</strong> tagihan, pembayaran iuran, kwitansi, dan kas komunitas. Untuk pencairan dana, kami menyimpan nama bank, nomor rekening, dan nama pemilik rekening tujuan. Kami tidak menyimpan data kartu kredit.</li>
+            <li><strong>Konten yang Anda buat:</strong> laporan, pengumuman, polling, toko dan produk, ulasan, tiket bantuan, foto lampiran, dan percakapan dengan Sobi.</li>
+            <li><strong>Lokasi:</strong> lokasi perangkat, termasuk lokasi akurat, hanya saat aplikasi dibuka dan Anda memakai fitur yang membutuhkannya (lihat bagian 3).</li>
+            <li><strong>Data tamu:</strong> nama, nomor telepon, kendaraan, dan waktu kunjungan. Petugas keamanan dapat memotret wajah dan kartu identitas tamu di pos jika komunitas memintanya.</li>
+            <li><strong>Verifikasi identitas pengurus:</strong> untuk pengurus yang mengelola rekening pencairan, kami memproses KTP dan selfie (lihat bagian 4).</li>
+            <li><strong>Data teknis:</strong> alamat IP, jenis perangkat, sistem operasi, dan log penggunaan layanan.</li>
           </ul>
         </section>
 
-        <!-- 3. Cara kami menggunakan data -->
+        <!-- 3. Izin perangkat -->
         <section>
-          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">3. Cara Kami Menggunakan Data</h2>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">3. Izin Lokasi, Kamera, dan Biometrik</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
-            Data yang kami kumpulkan digunakan untuk tujuan berikut:
+            Aplikasi meminta izin saat fitur terkait dipakai. Anda dapat menolak atau mencabutnya di pengaturan perangkat, dan fitur lain tetap dapat digunakan.
           </p>
           <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
-            <li>Menyediakan, mengoperasikan, dan meningkatkan fitur aplikasi Sahabat Warga.</li>
-            <li>Memproses pembayaran iuran dan mengirimkan tanda terima atau notifikasi terkait.</li>
-            <li>Mengirimkan pengumuman dan informasi penting dari pengurus lingkungan kepada warga.</li>
-            <li>Mendeteksi dan mencegah penipuan, penyalahgunaan, serta aktivitas mencurigakan.</li>
+            <li><strong>Lokasi:</strong> dikirim saat Anda menekan tombol darurat agar petugas tahu posisi Anda, saat satpam memulai tugas dan melakukan patroli, dan saat pengurus menandai titik di peta. Kami tidak mengambil lokasi di latar belakang.</li>
+            <li><strong>Kamera dan foto:</strong> untuk memindai kode QR, melampirkan foto, foto absen satpam, foto tamu, dan verifikasi identitas pengurus.</li>
+            <li><strong>Sidik jari dan pengenalan wajah perangkat:</strong> dipakai untuk membuka aplikasi dan menyetujui transaksi. Data biometrik tetap berada di perangkat Anda dan tidak pernah kami terima. Kami hanya menyimpan kunci publik yang dibuat perangkat.</li>
+            <li><strong>Notifikasi:</strong> untuk memberi tahu Anda tentang tagihan, pengumuman, tamu, dan keadaan darurat.</li>
+          </ul>
+        </section>
+
+        <!-- 4. Verifikasi identitas -->
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">4. Verifikasi Identitas Pengurus</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            Verifikasi ini hanya untuk pengurus yang menambahkan atau menyetujui rekening pencairan dana, untuk mencegah penipuan.
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li>KTP dibaca di perangkat Anda. Foto KTP utuh tidak dikirim ke server kami.</li>
+            <li>Selfie dan potongan foto wajah dari KTP dikirim ke server kami untuk memastikan wajahnya asli dan cocok. Potongan foto dari KTP tidak disimpan.</li>
+            <li>Kami menyimpan nama sesuai KTP, tanggal lahir, empat digit terakhir NIK, dan kode acak hasil pengolahan NIK. NIK lengkap tidak kami simpan.</li>
+            <li>Selfie disimpan dalam keadaan terenkripsi, hanya dapat dilihat oleh peninjau yang berwenang, dan dihapus setelah 90 hari.</li>
+          </ul>
+        </section>
+
+        <!-- 5. Cara kami menggunakan data -->
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">5. Cara Kami Menggunakan Data</h2>
+          <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li>Menyediakan dan meningkatkan fitur aplikasi Sahabat Warga.</li>
+            <li>Memproses pembayaran iuran, pencairan dana, dan kwitansi.</li>
+            <li>Menyampaikan pengumuman, tagihan, dan peringatan darurat.</li>
+            <li>Menjawab pertanyaan Anda melalui Sobi dan tim bantuan.</li>
+            <li>Mencegah penipuan dan penyalahgunaan.</li>
             <li>Memenuhi kewajiban hukum yang berlaku di Indonesia.</li>
           </ul>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
+            Kami tidak menjual data pribadi Anda dan aplikasi kami tidak menampilkan iklan.
+          </p>
         </section>
 
-        <!-- 4. Keamanan data -->
+        <!-- 6. Pihak yang menerima data -->
         <section>
-          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">4. Keamanan Data</h2>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">6. Pihak yang Menerima Data</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            Kami membagikan data hanya sejauh yang diperlukan kepada:
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li><strong>Komunitas Anda:</strong> pengurus melihat data keanggotaan, hunian, dan pembayaran. Satpam melihat data yang dibutuhkan untuk keamanan. Tetangga hanya melihat data yang Anda izinkan di menu Privasi profil.</li>
+            <li><strong>Penyedia pembayaran:</strong> penyedia berizin seperti DOKU, untuk memproses pembayaran dan pencairan.</li>
+            <li><strong>Penyedia AI:</strong> Anthropic memproses pesan yang Anda kirim ke Sobi, beserta data akun yang diperlukan untuk menjawabnya. Jangan kirim kata sandi, PIN, atau nomor identitas ke Sobi.</li>
+            <li><strong>Google:</strong> untuk masuk dengan akun Google, pemeriksaan keaslian aplikasi, dan pengiriman notifikasi.</li>
+            <li><strong>WhatsApp:</strong> untuk mengirim kode verifikasi dan pemberitahuan ke nomor Anda.</li>
+            <li><strong>Penyedia infrastruktur:</strong> penyimpanan berkas (Cloudflare), pemantauan sistem (Axiom), dan peta (OpenStreetMap, yang menerima alamat IP Anda saat peta dibuka).</li>
+            <li><strong>Pihak berwenang:</strong> jika diwajibkan oleh hukum.</li>
+          </ul>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
+            Sebagian penyedia ini memproses data di luar Indonesia. Data dikirim melalui koneksi terenkripsi.
+          </p>
+        </section>
+
+        <!-- 7. Penyimpanan dan penghapusan -->
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">7. Penyimpanan dan Penghapusan Data</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            Kami menyimpan data selama akun Anda aktif. Anda dapat menghapus akun kapan saja di aplikasi atau melalui <a href="/hapus-akun" class="text-[var(--color-primary)] hover:underline">halaman hapus akun</a>. Setelah akun dihapus:
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li>Data diri, keluarga, kendaraan, dan percakapan dengan Sobi dihapus.</li>
+            <li>Riwayat pembayaran dan kwitansi disimpan selama 5 tahun tanpa nama profil Anda, untuk memenuhi kewajiban pembukuan.</li>
+            <li>Data verifikasi identitas pengurus tetap disimpan untuk pencegahan penipuan dan kewajiban hukum.</li>
+            <li>Catatan komunitas, seperti kas dan catatan keamanan, tetap menjadi milik komunitas.</li>
+          </ul>
+        </section>
+
+        <!-- 8. Keamanan data -->
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">8. Keamanan Data</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-3">
             Kami menerapkan langkah-langkah keamanan teknis dan organisasional yang wajar untuk melindungi data pribadi
             Anda dari akses tidak sah, pengungkapan, pengubahan, atau penghancuran. Langkah-langkah tersebut mencakup:
           </p>
           <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
-            <li>Enkripsi data saat transit (HTTPS/TLS) dan saat penyimpanan.</li>
+            <li>Enkripsi data saat transit (HTTPS/TLS), serta enkripsi khusus untuk selfie verifikasi.</li>
             <li>Kontrol akses berbasis peran sehingga hanya personel yang berwenang dapat mengakses data sensitif.</li>
             <li>Pemantauan sistem secara berkala untuk mendeteksi ancaman keamanan.</li>
           </ul>
@@ -98,9 +165,9 @@ const wa = footer.contact.whatsapp;
           </p>
         </section>
 
-        <!-- 5. Hak Anda -->
+        <!-- 9. Hak Anda -->
         <section>
-          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">5. Hak Anda</h2>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">9. Hak Anda</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
             Sesuai ketentuan peraturan perundang-undangan yang berlaku, Anda memiliki hak untuk:
           </p>
@@ -112,13 +179,13 @@ const wa = footer.contact.whatsapp;
             <li><strong>Menarik persetujuan</strong> yang sebelumnya Anda berikan kapan saja.</li>
           </ul>
           <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
-            Untuk mengajukan permintaan terkait hak-hak di atas, silakan hubungi kami melalui informasi kontak di bawah ini.
+            Anda dapat mengunduh data Anda di aplikasi melalui menu Syarat &amp; Privasi. Untuk permintaan lain, silakan hubungi kami melalui informasi kontak di bawah ini.
           </p>
         </section>
 
-        <!-- 6. Cookies & teknologi pelacakan -->
+        <!-- 10. Cookies & teknologi pelacakan -->
         <section>
-          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">6. Cookies dan Teknologi Pelacakan</h2>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">10. Cookies dan Teknologi Pelacakan</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
             Situs web kami, termasuk blog, menggunakan cookies dan teknologi serupa untuk menjalankan fungsi dasar situs,
             mengingat preferensi Anda, memahami cara pengunjung menggunakan situs, dan menampilkan iklan yang relevan.
@@ -126,7 +193,7 @@ const wa = footer.contact.whatsapp;
           <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
             <li><strong>Cookies esensial:</strong> diperlukan agar situs berfungsi dengan baik.</li>
             <li><strong>Cookies analitik:</strong> membantu kami mengukur dan meningkatkan performa konten.</li>
-            <li><strong>Cookies iklan:</strong> digunakan oleh mitra pihak ketiga untuk menayangkan iklan (lihat bagian 7).</li>
+            <li><strong>Cookies iklan:</strong> digunakan oleh mitra pihak ketiga untuk menayangkan iklan (lihat bagian 11).</li>
           </ul>
           <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
             Anda dapat mengatur atau menonaktifkan cookies melalui pengaturan peramban Anda. Menonaktifkan cookies tertentu
@@ -134,11 +201,11 @@ const wa = footer.contact.whatsapp;
           </p>
         </section>
 
-        <!-- 7. Iklan pihak ketiga (Google AdSense) -->
+        <!-- 11. Iklan pihak ketiga (Google AdSense) -->
         <section>
-          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">7. Iklan Pihak Ketiga</h2>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">11. Iklan Pihak Ketiga</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
-            Blog kami menampilkan iklan melalui penyedia pihak ketiga, termasuk Google AdSense. Penyedia ini menggunakan
+            Iklan hanya tampil di blog situs web kami, tidak di aplikasi. Blog menampilkan iklan melalui penyedia pihak ketiga, termasuk Google AdSense. Penyedia ini menggunakan
             cookies untuk menayangkan iklan berdasarkan kunjungan Anda ke situs ini dan situs lain di internet.
           </p>
           <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
@@ -161,9 +228,18 @@ const wa = footer.contact.whatsapp;
           </ul>
         </section>
 
-        <!-- 8. Kontak -->
+        <!-- 12. Anak-anak -->
         <section>
-          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">8. Kontak</h2>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">12. Anak-anak</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed">
+            Akun Sahabat Warga ditujukan untuk pengguna berusia 18 tahun ke atas. Data anak hanya kami simpan jika orang tua
+            atau wali mendaftarkannya sebagai anggota keluarga, dan dapat dihapus kapan saja.
+          </p>
+        </section>
+
+        <!-- 13. Kontak -->
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">13. Kontak</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
             Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan terkait kebijakan privasi ini, hubungi kami:
           </p>

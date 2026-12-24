@@ -499,6 +499,7 @@ export const footer: FooterContent = {
   legal: [
     { label: "Kebijakan Privasi", href: "/privasi" },
     { label: "Syarat & Ketentuan", href: "/ketentuan" },
+    { label: "Hapus Akun", href: "/hapus-akun" },
   ],
   copyright: "© 2026 Sahabat Warga by Saga.",
 };

@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import { footer } from '../data/content.id';
+
+const email = footer.contact.email;
+const wa = footer.contact.whatsapp;
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Hapus akun Sahabat Warga')}&body=${encodeURIComponent(
+  'Saya ingin menghapus akun Sahabat Warga saya.\n\nNomor WhatsApp terdaftar:\nEmail terdaftar:\n',
+)}`;
+const waRequest = `${wa}?text=${encodeURIComponent('Saya ingin menghapus akun Sahabat Warga saya.')}`;
+---
+
+<Base
+  title="Hapus Akun - Sahabat Warga"
+  description="Cara menghapus akun Sahabat Warga beserta datanya, langsung di aplikasi atau lewat email dan WhatsApp."
+>
+  <div class="min-h-screen bg-[var(--color-bg)] py-16 px-4">
+    <div class="max-w-3xl mx-auto [overflow-wrap:anywhere]">
+
+      <!-- Back link -->
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors mb-10"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Kembali ke beranda
+      </a>
+
+      <!-- Header -->
+      <header class="mb-12">
+        <p class="text-sm font-semibold text-[var(--color-primary)] uppercase tracking-widest mb-3">Sahabat Warga</p>
+        <h1 class="text-4xl font-extrabold text-[var(--color-ink-900)] leading-tight mb-4">Hapus Akun Sahabat Warga</h1>
+        <p class="text-[var(--color-text-secondary)] text-base">
+          Terakhir diperbarui: 24 Desember 2026
+        </p>
+      </header>
+
+      <!-- Article body -->
+      <article class="space-y-12">
+
+        <p class="text-[var(--color-text-primary)] leading-relaxed ">
+            Halaman ini berlaku untuk aplikasi <strong>Sahabat Warga</strong> yang dikembangkan oleh PT Saga Teknologi Nusantara. <a href="#english" class="text-[var(--color-primary)] hover:underline">Read in English</a>
+        </p>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">Hapus lewat aplikasi</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            Cara ini paling cepat. Akun langsung dihapus dan tidak bisa dikembalikan.
+          </p>
+          <ol class="list-decimal pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li>Buka aplikasi Sahabat Warga dan masuk ke akun Anda.</li>
+            <li>Buka <strong>Profil</strong>, lalu <strong>Keamanan akun</strong>.</li>
+            <li>Pilih <strong>Hapus akun permanen</strong> di bagian bawah.</li>
+            <li>Baca penjelasannya, centang persetujuan, lalu konfirmasi.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">Hapus tanpa aplikasi</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            Jika aplikasi sudah tidak terpasang atau Anda tidak bisa masuk, kirim permintaan ke kami. Sertakan nomor WhatsApp atau email yang terdaftar.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href={mailto} class="inline-flex justify-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 py-3 text-sm font-semibold text-white">Minta hapus lewat email</a>
+            <a href={waRequest} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] px-5 py-3 text-sm font-semibold text-[var(--color-text-primary)]">Minta hapus lewat WhatsApp</a>
+          </div>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mt-4">
+            Kami akan memastikan bahwa Anda pemilik akun tersebut melalui nomor atau email yang terdaftar, lalu menghapus akun paling lama 30 hari setelah permintaan diterima. Jangan kirim kata sandi atau PIN.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">Sebelum akun dihapus</h2>
+          <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li>Jika Anda penanggung jawab utama (PIC) komunitas, serahkan dulu peran itu ke pengurus lain.</li>
+            <li>Lunasi tagihan yang masih terbuka.</li>
+          </ul>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
+            Jika ada kendala dengan dua hal ini, hubungi kami dan kami akan membantu.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">Data yang dihapus</h2>
+          <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li>Nama, email, nomor WhatsApp, tanggal lahir, jenis kelamin, dan foto profil.</li>
+            <li>Data anggota keluarga dan kendaraan.</li>
+            <li>Kata sandi, PIN, dan kunci sidik jari atau pengenalan wajah.</li>
+            <li>Percakapan dengan Sobi, tiket bantuan, dan ulasan.</li>
+            <li>Keanggotaan di semua komunitas. Toko Anda ditutup, dan nomor telepon serta alamatnya dihapus.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">Data yang tetap disimpan</h2>
+          <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
+            <li>Riwayat pembayaran dan kwitansi selama 5 tahun, tanpa nama profil Anda, untuk kewajiban pembukuan.</li>
+            <li>Catatan kas dan catatan keamanan milik komunitas.</li>
+            <li>Data verifikasi identitas pengurus yang pernah mengelola rekening pencairan, untuk pencegahan penipuan dan kewajiban hukum.</li>
+          </ul>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
+            Penjelasan lengkap ada di <a href="/privasi" class="text-[var(--color-primary)] hover:underline">Kebijakan Privasi</a>.
+          </p>
+        </section>
+
+        <section id="english" lang="en" class="scroll-mt-24">
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">Delete your account (English)</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            This page covers the <strong>Sahabat Warga</strong> app by PT Saga Teknologi Nusantara.
+          </p>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            <strong>In the app:</strong> open Profil, then Keamanan akun (Account security), then Hapus akun permanen (Delete account permanently), and confirm. The account is deleted immediately and cannot be restored.
+          </p>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            <strong>Without the app:</strong> send a request by email or WhatsApp with your registered phone number or email. We confirm that you own the account and delete it within 30 days.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href={mailto} class="inline-flex justify-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 py-3 text-sm font-semibold text-white">Request by email</a>
+            <a href={waRequest} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] px-5 py-3 text-sm font-semibold text-[var(--color-text-primary)]">Request by WhatsApp</a>
+          </div>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mt-4 mb-4">
+            <strong>Before deletion:</strong> hand over the community lead (PIC) role if you hold it, and settle open bills. Contact us if you need help with either.
+          </p>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            <strong>Deleted:</strong> name, email, phone number, date of birth, gender, profile photo, family members, vehicles, password, PIN, biometric keys, Sobi conversations, support tickets, reviews and community memberships.
+          </p>
+          <p class="text-[var(--color-text-primary)] leading-relaxed ">
+            <strong>Kept:</strong> payment history and receipts for 5 years without your profile name (bookkeeping duty), the community's own cash and security records, and identity verification data of officers who managed payout accounts (fraud prevention and legal duty).
+          </p>
+        </section>
+
+        <!-- Kontak -->
+        <section>
+          <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">Kontak</h2>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
+            Ada pertanyaan soal penghapusan akun? Hubungi kami:
+          </p>
+          <div class="rounded-[var(--radius-md)] bg-[var(--color-surface)] border border-[var(--color-border)] px-6 py-5 space-y-3">
+            <p class="text-sm text-[var(--color-text-secondary)]">
+              <span class="font-semibold text-[var(--color-text-primary)]">Email:</span>{' '}
+              <a href={`mailto:${email}`} class="text-[var(--color-primary)] hover:underline">{email}</a>
+            </p>
+            <p class="text-sm text-[var(--color-text-secondary)]">
+              <span class="font-semibold text-[var(--color-text-primary)]">WhatsApp:</span>{' '}
+              <a href={wa} target="_blank" rel="noopener noreferrer" class="text-[var(--color-primary)] hover:underline">Hubungi kami via WhatsApp</a>
+            </p>
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Footer nav -->
+      <div class="mt-16 pt-8 border-t border-[var(--color-border)] flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+        <a href="/" class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          Kembali ke beranda
+        </a>
+        <a href="/privasi" class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          Kebijakan Privasi
+        </a>
+      </div>
+
+    </div>
+  </div>
+</Base>
