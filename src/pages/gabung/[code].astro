@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, STORE_LIVE } from '../../config';
+import { appUrl, lookupInvitation, normalizeCode, playStoreUrl } from '../../lib/invitation';
+
+const code = normalizeCode(Astro.params.code);
+const invitation = code ? await lookupInvitation(code) : { state: 'gone' as const };
+const community = invitation.state === 'valid' ? invitation.community : null;
+const gone = !code || invitation.state === 'gone';
+
+const link = `${SITE}/gabung/${code}`;
+const heading = gone
+  ? 'Undangan ini sudah tidak berlaku'
+  : community
+    ? `Anda diundang ke ${community.name}`
+    : 'Anda diundang ke komunitas di Sahabat Warga';
+const title = community ? `Gabung ke ${community.name} di Sahabat Warga` : 'Undangan komunitas - Sahabat Warga';
+const description = gone
+  ? 'Minta link undangan yang baru ke pengurus lingkungan Anda.'
+  : 'Pasang aplikasi Sahabat Warga, buat akun, lalu konfirmasi untuk bergabung.';
+const steps = [
+  'Pasang aplikasi Sahabat Warga.',
+  'Buat akun, atau masuk jika sudah punya.',
+  community?.needsApproval
+    ? 'Periksa nama komunitas, lalu kirim permintaan gabung. Pengurus akan menyetujuinya.'
+    : 'Periksa nama komunitas, lalu ketuk gabung.',
+];
+
+if (gone) Astro.response.status = 404;
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+---
+
+<Base title={title} description={description} privateLink>
+  <main class="min-h-screen bg-bg px-4 py-10 flex justify-center">
+    <div class="w-full max-w-md">
+      <a href="/" class="inline-flex mb-8" aria-label="Sahabat Warga">
+        <img src="/brand/sw-horizontal.svg" alt="Sahabat Warga" class="h-9 w-auto" />
+      </a>
+
+      <h1 class="text-3xl font-extrabold text-ink-900 leading-tight [overflow-wrap:anywhere]">{heading}</h1>
+      {community?.location && <p class="mt-2 text-text-secondary">{community.location}</p>}
+
+      {gone ? (
+        <>
+          <p class="mt-4 text-text-primary leading-relaxed">
+            Link undangan bisa kedaluwarsa atau diganti. Minta link yang baru ke pengurus lingkungan Anda.
+          </p>
+          <a href="/" class="mt-8 inline-flex justify-center rounded-full border border-border bg-surface px-6 py-3.5 font-bold text-text-primary">
+            Kenali Sahabat Warga
+          </a>
+        </>
+      ) : (
+        <>
+          <ol class="mt-6 space-y-3">
+            {steps.map((step, i) => (
+              <li class="flex gap-3 text-text-primary leading-relaxed">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-on-accent" aria-hidden="true">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div class="mt-8 flex flex-col gap-3">
+            <a
+              href={playStoreUrl(code!)}
+              data-copy={link}
+              data-not-on="iphone"
+              class="inline-flex justify-center rounded-full bg-text-brand px-6 py-4 font-bold text-white"
+            >
+              Pasang dari Google Play
+            </a>
+            <a href={appUrl(code!)} class="inline-flex justify-center rounded-full border border-border bg-surface px-6 py-4 font-bold text-text-primary">
+              Sudah punya aplikasinya? Buka
+            </a>
+          </div>
+
+          {!STORE_LIVE && (
+            <p data-not-on="iphone" class="mt-4 text-sm text-text-secondary leading-relaxed">
+              Aplikasi masih dalam masa uji coba. Google Play hanya bisa dibuka oleh akun Google yang sudah didaftarkan sebagai penguji. Tanyakan ke pengurus jika halamannya tidak ditemukan.
+            </p>
+          )}
+          <p data-only-on="iphone" class="mt-4 text-sm text-text-secondary leading-relaxed">
+            Versi iPhone belum ada di App Store.
+          </p>
+
+          <section class="mt-8 rounded-md border border-border bg-surface p-5">
+            <h2 class="text-sm font-semibold text-text-secondary">Kode undangan</h2>
+            <p class="mt-1 text-2xl font-extrabold tracking-widest text-ink-900 [overflow-wrap:anywhere]">{code}</p>
+            <p class="mt-3 text-sm text-text-secondary leading-relaxed">
+              Jika aplikasi tidak langsung mengenali undangan ini, salin linknya lalu ketuk Tempel di halaman daftar.
+            </p>
+            <button type="button" data-copy={link} data-copied="Link tersalin" class="mt-4 w-full rounded-full border border-border px-6 py-3 font-bold text-text-primary cursor-pointer">
+              Salin link undangan
+            </button>
+          </section>
+        </>
+      )}
+    </div>
+  </main>
+</Base>
+
+<script>
+  // An iPhone has no Google Play; everyone else does not need the iPhone note.
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  document.querySelectorAll<HTMLElement>(iphone ? '[data-not-on="iphone"]' : '[data-only-on="iphone"]').forEach((el) => {
+    el.hidden = true;
+    el.style.display = 'none';
+  });
+
+  // The download copies the link too, so "Tempel" in the app works when the
+  // install does not carry the code.
+  document.querySelectorAll<HTMLElement>('[data-copy]').forEach((el) => {
+    el.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(el.dataset.copy!);
+        if (el.dataset.copied) el.textContent = el.dataset.copied;
+      } catch {
+        // The browser refused; the code stays readable on the page.
+      }
+    });
+  });
+</script>
