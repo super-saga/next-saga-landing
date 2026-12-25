@@ -171,6 +171,19 @@ const popularQuestions = [
       </div>
 
       <div class="flex flex-col gap-[6px]">
+        <label for="sobi-gate-email" class="text-[13px] font-semibold text-[#0F1A17]">Email</label>
+        <input
+          id="sobi-gate-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="nama@email.com"
+          class="h-[46px] rounded-[12px] border border-[#E3E7E5] bg-white px-[14px] text-[15px] text-[#0F1A17] placeholder-[#98A29E] focus:border-[#0E9F76] focus:outline-none focus:ring-2 focus:ring-[#0E9F76]/30"
+        />
+      </div>
+
+      <div class="flex flex-col gap-[6px]">
         <label for="sobi-gate-peran" class="text-[13px] font-semibold text-[#0F1A17]">Anda seorang <span class="font-normal text-[#98A29E]">(opsional)</span></label>
         <select
           id="sobi-gate-peran"
@@ -425,6 +438,7 @@ const popularQuestions = [
 
 <script>
   import type { SobiState } from './sobi.ts';
+  import { isValidEmail, isValidPhone } from '../../lib/contact';
 
   // ---------------------------------------------------------------------------
   // Types
@@ -827,7 +841,6 @@ const popularQuestions = [
   });
 
   // Gate form submit -> request a session token, then reveal the chat.
-  const waOk = (v: string) => /^[0-9+()\-\s]{7,20}$/.test(v);
   gateForm?.addEventListener('submit', async (e: Event) => {
     e.preventDefault();
     gateError?.classList.add('hidden');
@@ -835,13 +848,15 @@ const popularQuestions = [
     if ((data.get('website') as string || '').trim() !== '') return; // bot
     const nama = (data.get('nama') as string || '').trim();
     const whatsapp = (data.get('whatsapp') as string || '').trim();
+    const email = (data.get('email') as string || '').trim();
     const peran = (data.get('peran') as string || '').trim();
 
     const fail = (msg: string) => {
       if (gateError) { gateError.textContent = msg; gateError.classList.remove('hidden'); }
     };
     if (nama.length < 2) return fail('Mohon isi nama Anda.');
-    if (!waOk(whatsapp)) return fail('Masukkan nomor WhatsApp yang valid.');
+    if (!isValidPhone(whatsapp)) return fail('Masukkan nomor WhatsApp yang valid.');
+    if (!isValidEmail(email)) return fail('Masukkan alamat email yang valid.');
 
     const submitLabel = AI_LIVE ? 'Mulai chat dengan Sobi' : 'Beri tahu saya saat hadir';
     if (gateSubmit) { gateSubmit.disabled = true; gateSubmit.textContent = 'Memproses...'; }
@@ -849,7 +864,7 @@ const popularQuestions = [
       const res = await fetch('/api/sobi/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nama, whatsapp, peran }),
+        body: JSON.stringify({ nama, whatsapp, email, peran }),
       });
       const out = await res.json().catch(() => ({ ok: false }));
 

@@ -16,6 +16,8 @@ All are **server-side** (never shipped to the browser) except where noted.
 | `GHOST_CONTENT_API_KEY` | *(from Ghost Admin → Integrations)* | Ghost Content API key. |
 | `GHOST_SITE_URL` | `https://saga.co.id/blog` | Ghost members/portal origin for `/api/subscribe`. Defaults to `GHOST_API_URL` if unset. |
 | `SLACK_WEBHOOK_URL` | *(your Slack incoming webhook)* | Waitlist + Sobi leads (`/api/waitlist`, `/api/sobi/session`). Must start with `https://hooks.slack.com/`. |
+| `LEADS_SHEET_WEBHOOK_URL` | *(Apps Script web app URL)* | Adds the same leads to the leads spreadsheet. Must start with `https://script.google.com/`. If unset, leads go to Slack only. |
+| `LEADS_SHEET_WEBHOOK_TOKEN` | *(printed by `setup` in the script)* | Shared token the script checks before writing a row. |
 | `SOBI_SESSION_SECRET` | *(strong random, e.g. `openssl rand -hex 32`)* | **Required.** Signs the Sobi chat lead-gate token. If unset in prod, the chat fails closed (503). |
 | `SOBI_AGENT_URL` | *(optional)* | Real Sobi agent endpoint. If unset, `/api/sobi/chat` streams a canned reply. |
 | `SOBI_AGENT_KEY` | *(optional)* | Bearer token for `SOBI_AGENT_URL`. |
@@ -23,6 +25,21 @@ All are **server-side** (never shipped to the browser) except where noted.
 
 Without `GHOST_*` set in production, the blog renders **empty** (it will NOT show
 demo content). Locally, a gitignored `.env` holds the same values for dev.
+
+### Leads to Google Sheet
+
+1. Open the leads spreadsheet, then **Extensions > Apps Script**. Replace the
+   default code with `scripts/leads-sheet.gs` and save.
+2. Pick the `setup` function, press **Run**, and allow access. Copy the token
+   from the execution log.
+3. **Deploy > New deployment > Web app**, with *Execute as: Me* and
+   *Who has access: Anyone*. Copy the web app URL (it ends in `/exec`).
+4. Set both `LEADS_SHEET_WEBHOOK_*` variables in Vercel and redeploy.
+
+A lead is accepted when at least one of Slack and the sheet takes it. The other
+failure is logged as `[leads]` in the Vercel function logs.
+After changing the script, use **Deploy > Manage deployments > Edit > New
+version** so the URL stays the same.
 
 ---
 

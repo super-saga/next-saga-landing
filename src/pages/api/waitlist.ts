@@ -1,6 +1,8 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
+import { isValidEmail, isValidPhone } from '../../lib/contact';
+import { deliverLead, type Lead } from '../../lib/leads';
 
 const VALID_PERAN = ['Pengurus', 'Warga'] as const;
 type Peran = (typeof VALID_PERAN)[number];
@@ -70,28 +72,34 @@ export const POST: APIRoute = async ({ request }) => {
   if (!whatsapp || String(whatsapp).trim() === '') {
     return json({ ok: false, error: 'WhatsApp wajib diisi' }, 400);
   }
+  if (!isValidPhone(String(whatsapp).trim())) {
+    return json({ ok: false, error: 'Nomor WhatsApp tidak valid' }, 400);
+  }
+  if (!email || String(email).trim() === '') {
+    return json({ ok: false, error: 'Email wajib diisi' }, 400);
+  }
+  if (!isValidEmail(String(email).trim())) {
+    return json({ ok: false, error: 'Format email tidak valid' }, 400);
+  }
   if (!isValidPeran(peran)) {
     return json({ ok: false, error: 'Peran tidak valid' }, 400);
   }
 
-  const webhookUrl = import.meta.env.SLACK_WEBHOOK_URL as string | undefined;
-  if (!webhookUrl) {
-    console.warn('[waitlist] SLACK_WEBHOOK_URL not configured — skipping Slack notification');
-    return json({ ok: true, note: 'slack not configured' });
-  }
-
-  // C1: Validate webhook URL is a legitimate Slack endpoint before fetching it.
-  if (!webhookUrl.startsWith('https://hooks.slack.com/')) {
-    console.error('[waitlist] SLACK_WEBHOOK_URL is set but does not point to hooks.slack.com — refusing to fetch arbitrary URL');
-    return json({ ok: false, error: 'Konfigurasi server tidak valid' }, 502);
-  }
+  const lead: Lead = {
+    nama: String(nama).trim(),
+    whatsapp: String(whatsapp).trim(),
+    email: String(email).trim(),
+    peran,
+    komunitas: komunitas ? String(komunitas).trim() : undefined,
+    sumber: 'Waitlist landing',
+  };
 
   const ts = new Date().toISOString();
   // C2: Escape all free-text user fields before interpolating into mrkdwn.
-  const namaEsc = escapeSlack(String(nama).trim());
-  const whatsappEsc = escapeSlack(String(whatsapp).trim());
-  const emailDisplay = email && String(email).trim() ? escapeSlack(String(email).trim()) : '-';
-  const komunitasDisplay = komunitas && String(komunitas).trim() ? escapeSlack(String(komunitas).trim()) : '-';
+  const namaEsc = escapeSlack(lead.nama);
+  const whatsappEsc = escapeSlack(lead.whatsapp);
+  const emailEsc = escapeSlack(lead.email);
+  const komunitasDisplay = lead.komunitas ? escapeSlack(lead.komunitas) : '-';
 
   const blocks = [
     {
@@ -108,7 +116,7 @@ export const POST: APIRoute = async ({ request }) => {
         { type: 'mrkdwn', text: `*Nama*\n${namaEsc}` },
         { type: 'mrkdwn', text: `*WhatsApp*\n${whatsappEsc}` },
         { type: 'mrkdwn', text: `*Peran*\n${peran}` },
-        { type: 'mrkdwn', text: `*Email*\n${emailDisplay}` },
+        { type: 'mrkdwn', text: `*Email*\n${emailEsc}` },
         { type: 'mrkdwn', text: `*Nama Komunitas*\n${komunitasDisplay}` },
       ],
     },
@@ -123,19 +131,17 @@ export const POST: APIRoute = async ({ request }) => {
     },
   ];
 
-  try {
-    const slackRes = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ blocks }),
-    });
-    if (!slackRes.ok) {
-      console.error('[waitlist] Slack returned', slackRes.status);
-      return json({ ok: false, error: 'Gagal mengirim notifikasi, silakan coba lagi' }, 502);
-    }
-  } catch (err) {
-    console.error('[waitlist] Slack fetch error:', err);
-    return json({ ok: false, error: 'Gagal mengirim notifikasi, silakan coba lagi' }, 502);
+  const outcome = await deliverLead(lead, { blocks }, {
+    slackWebhookUrl: import.meta.env.SLACK_WEBHOOK_URL,
+    sheetWebhookUrl: import.meta.env.LEADS_SHEET_WEBHOOK_URL,
+    sheetWebhookToken: import.meta.env.LEADS_SHEET_WEBHOOK_TOKEN,
+  });
+  if (outcome === 'failed') {
+    return json({ ok: false, error: 'Gagal mengirim data, silakan coba lagi' }, 502);
+  }
+  if (outcome === 'not-configured') {
+    console.warn('[waitlist] no lead destination configured, lead was not stored');
+    return json({ ok: true, note: 'no lead destination configured' });
   }
 
   return json({ ok: true });
