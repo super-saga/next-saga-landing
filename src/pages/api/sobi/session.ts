@@ -1,13 +1,12 @@
 // /api/sobi/session — collects the lead identity that gates the Sobi chat.
-// On success: forwards the lead to Slack (same as waitlist) and returns a signed
+// On success: forwards the lead to Slack and the leads sheet (same as waitlist) and returns a signed
 // session token the client must send on every /api/sobi/chat request.
 import type { APIRoute } from 'astro';
+import { isValidEmail, isValidPhone } from '../../../lib/contact';
+import { deliverLead } from '../../../lib/leads';
 import { signSession, sessionConfigured } from '../../../lib/sobi-session';
 
 export const prerender = false;
-
-const SLACK_WEBHOOK_URL = import.meta.env.SLACK_WEBHOOK_URL;
-const waPattern = /^[0-9+()\-\s]{7,20}$/;
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -34,7 +33,7 @@ export const POST: APIRoute = async ({ request }) => {
   const raw = await request.text();
   if (raw.length > 4096) return json({ ok: false, error: 'Permintaan terlalu besar.' }, 413);
 
-  let body: { nama?: unknown; whatsapp?: unknown; peran?: unknown; website?: unknown };
+  let body: { nama?: unknown; whatsapp?: unknown; email?: unknown; peran?: unknown; website?: unknown };
   try {
     body = JSON.parse(raw);
   } catch {
@@ -48,25 +47,25 @@ export const POST: APIRoute = async ({ request }) => {
 
   const nama = (typeof body.nama === 'string' ? body.nama : '').trim().slice(0, 80);
   const whatsapp = (typeof body.whatsapp === 'string' ? body.whatsapp : '').trim().slice(0, 25);
-  const peran = (typeof body.peran === 'string' ? body.peran : '').trim().slice(0, 20);
+  const email = (typeof body.email === 'string' ? body.email : '').trim();
+  const peran = body.peran === 'Pengurus' || body.peran === 'Warga' ? body.peran : undefined;
 
   if (nama.length < 2) return json({ ok: false, error: 'Nama wajib diisi.' }, 400);
-  if (!waPattern.test(whatsapp)) return json({ ok: false, error: 'Nomor WhatsApp tidak valid.' }, 400);
+  if (!isValidPhone(whatsapp)) return json({ ok: false, error: 'Nomor WhatsApp tidak valid.' }, 400);
+  if (!isValidEmail(email)) return json({ ok: false, error: 'Email wajib diisi dengan format yang benar.' }, 400);
 
-  // Forward the lead to Slack (best-effort; never blocks the token on Slack failure).
-  if (SLACK_WEBHOOK_URL) {
-    try {
-      await fetch(SLACK_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: `*Lead Tanya Sobi*\n• Nama: ${esc(nama)}\n• WhatsApp: ${esc(whatsapp)}${peran ? `\n• Peran: ${esc(peran)}` : ''}`,
-        }),
-      });
-    } catch {
-      // ignore Slack errors
-    }
-  }
+  // Best-effort: a delivery failure is logged and never blocks the chat token.
+  await deliverLead(
+    { nama, whatsapp, email, peran, sumber: 'Tanya Sobi' },
+    {
+      text: `*Lead Tanya Sobi*\n• Nama: ${esc(nama)}\n• WhatsApp: ${esc(whatsapp)}\n• Email: ${esc(email)}${peran ? `\n• Peran: ${esc(peran)}` : ''}`,
+    },
+    {
+      slackWebhookUrl: import.meta.env.SLACK_WEBHOOK_URL,
+      sheetWebhookUrl: import.meta.env.LEADS_SHEET_WEBHOOK_URL,
+      sheetWebhookToken: import.meta.env.LEADS_SHEET_WEBHOOK_TOKEN,
+    },
+  );
 
   // Lead captured. Issue a chat token only when signing is configured; while the
   // AI is off (lead-hook phase) the client just needs ok=true, no token.

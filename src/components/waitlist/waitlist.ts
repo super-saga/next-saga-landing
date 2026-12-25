@@ -9,7 +9,7 @@
  * elements so the href="#mulai" fallback does not trigger a page jump.
  */
 
-export {};
+import { isValidEmail, isValidPhone } from '../../lib/contact';
 
 declare global {
   interface Window {
@@ -182,7 +182,7 @@ function validateForm(form: HTMLFormElement): boolean {
   if (!whatsapp) {
     showFieldError('wl-whatsapp', 'Nomor WhatsApp wajib diisi.');
     valid = false;
-  } else if (!/^\+?[\d\s\-()]{7,20}$/.test(whatsapp)) {
+  } else if (!isValidPhone(whatsapp)) {
     showFieldError('wl-whatsapp', 'Format nomor tidak valid.');
     valid = false;
   }
@@ -192,7 +192,10 @@ function validateForm(form: HTMLFormElement): boolean {
     valid = false;
   }
 
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!email) {
+    showFieldError('wl-email', 'Email wajib diisi.');
+    valid = false;
+  } else if (!isValidEmail(email)) {
     showFieldError('wl-email', 'Format email tidak valid.');
     valid = false;
   }
@@ -226,7 +229,7 @@ async function handleSubmit(e: SubmitEvent) {
     nama: (form.elements.namedItem('nama') as HTMLInputElement)?.value.trim(),
     whatsapp: (form.elements.namedItem('whatsapp') as HTMLInputElement)?.value.trim(),
     peran: (form.elements.namedItem('peran') as HTMLSelectElement)?.value,
-    email: (form.elements.namedItem('email') as HTMLInputElement)?.value.trim() || undefined,
+    email: (form.elements.namedItem('email') as HTMLInputElement)?.value.trim(),
     komunitas: (form.elements.namedItem('komunitas') as HTMLInputElement)?.value.trim() || undefined,
     // intentionally omit honeypot from payload
   };

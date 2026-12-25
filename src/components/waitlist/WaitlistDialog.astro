@@ -121,15 +121,16 @@
           <p id="wl-peran-error" class="waitlist-field-error" role="alert" hidden></p>
         </div>
 
-        <!-- Email (optional) -->
+        <!-- Email -->
         <div class="waitlist-field">
           <label for="wl-email" class="waitlist-label">
-            Email <span class="waitlist-optional">(opsional)</span>
+            Email <span aria-hidden="true" class="waitlist-required">*</span>
           </label>
           <input
             id="wl-email"
             name="email"
             type="email"
+            required
             autocomplete="email"
             placeholder="nama@email.com"
             class="waitlist-input"
