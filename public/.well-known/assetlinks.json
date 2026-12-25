@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.id.saga.sahabat_warga",
+      "sha256_cert_fingerprints": [
+        "1F:2E:F8:6E:33:B4:8B:83:FE:FC:FD:E7:13:A8:12:92:E8:5F:C8:D8:9E:EA:71:71:42:0A:C9:A6:4A:C0:28:CA"
+      ]
+    }
+  }
+]

@@ -16,9 +16,11 @@ interface Props {
   jsonLdExtra?: unknown;
   /** When true, emit a Twitter/X Player Card so the demo video plays inline on X. */
   playerCard?: boolean;
+  /** A private link (community invitation): not indexed, no ads, no chat or waitlist. */
+  privateLink?: boolean;
 }
 
-const { title, description, canonical, jsonLdExtra, playerCard = false } = Astro.props;
+const { title, description, canonical, jsonLdExtra, playerCard = false, privateLink = false } = Astro.props;
 
 const canonicalUrl =
   canonical ?? new URL(Astro.url.pathname, Astro.site ?? SITE).toString();
@@ -63,9 +65,10 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {privateLink && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title="Blog Sahabat Warga" href="/blog/rss.xml" />
-    {ADSENSE_CLIENT && (
+    {ADSENSE_CLIENT && !privateLink && (
       <>
         {/* Consent Mode v2: default to denied until the visitor chooses, so ads
             stay non-personalized. Must run BEFORE the AdSense script. */}
@@ -147,11 +150,15 @@ const jsonLd = {
   <body>
     <slot />
 
-    <WaitlistDialog />
-    <SubscribeDialog />
-    <SobiChat />
-    <SobiLauncher />
-    <ConsentBanner />
+    {!privateLink && (
+      <>
+        <WaitlistDialog />
+        <SubscribeDialog />
+        <SobiChat />
+        <SobiLauncher />
+        <ConsentBanner />
+      </>
+    )}
 
     <script>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
