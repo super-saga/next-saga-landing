@@ -1,0 +1,36 @@
+---
+import Reveal from '../ui/Reveal.astro';
+import VideoPlayer from '../ui/VideoPlayer.astro';
+import { videoEnterprise } from '../../data/content.id';
+import { WA_URL } from '../../config';
+
+const demoUrl = `${WA_URL}?text=${encodeURIComponent(videoEnterprise.waMessage)}`;
+---
+
+<section id="untuk-pengelola" class="bg-[#0F1A17]">
+  <div class="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-8 sm:py-16 xl:px-0 xl:py-[112px]">
+    <Reveal>
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-[24px] mb-[32px] md:mb-[48px]">
+        <div class="flex flex-col gap-[16px] max-w-[760px]">
+          <h2 class="font-bold text-[28px] leading-[1.2] tracking-[-0.4px] text-white md:text-[40px] md:leading-[48px] md:tracking-[-0.8px]">
+            {videoEnterprise.heading}
+          </h2>
+          <p class="text-[16px] leading-[26px] md:text-[18px] md:leading-[29px] text-[#E3E7E5] font-normal">
+            {videoEnterprise.body}
+          </p>
+        </div>
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center shrink-0 h-[52px] px-[28px] rounded-full bg-primary text-white font-bold text-[16px] leading-none whitespace-nowrap transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1A17] focus-visible:ring-white"
+        >
+          {videoEnterprise.cta}
+        </a>
+      </div>
+    </Reveal>
+    <Reveal delay={80}>
+      <VideoPlayer name="promo-enterprise" label={videoEnterprise.videoLabel} duration="0:43" />
+    </Reveal>
+  </div>
+</section>

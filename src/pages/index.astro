@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Nav from '../components/sections/Nav.astro';
 import Hero from '../components/sections/Hero.astro';
 import PaymentStrip from '../components/sections/PaymentStrip.astro';
+import VideoPengurus from '../components/sections/VideoPengurus.astro';
 import DualPath from '../components/sections/DualPath.astro';
 import BandPengurus from '../components/sections/BandPengurus.astro';
 import BandWarga from '../components/sections/BandWarga.astro';
@@ -11,11 +12,13 @@ import Roadmap from '../components/sections/Roadmap.astro';
 import Trust from '../components/sections/Trust.astro';
 import CaraKerja from '../components/sections/CaraKerja.astro';
 import Testimoni from '../components/sections/Testimoni.astro';
+import VideoEnterprise from '../components/sections/VideoEnterprise.astro';
 import Harga from '../components/sections/Harga.astro';
 import BlogTeaser from '../components/sections/BlogTeaser.astro';
 import Faq from '../components/sections/Faq.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
 import Footer from '../components/sections/Footer.astro';
+import { TESTIMONI_LIVE } from '../config';
 ---
 
 <Base
@@ -27,6 +30,7 @@ import Footer from '../components/sections/Footer.astro';
   <main>
     <Hero />
     <PaymentStrip />
+    <VideoPengurus />
     <DualPath />
     <BandPengurus />
     <BandWarga />
@@ -34,7 +38,8 @@ import Footer from '../components/sections/Footer.astro';
     <Roadmap />
     <Trust />
     <CaraKerja />
-    <Testimoni />
+    {TESTIMONI_LIVE && <Testimoni />}
+    <VideoEnterprise />
     <Harga />
     <BlogTeaser />
     <Faq />

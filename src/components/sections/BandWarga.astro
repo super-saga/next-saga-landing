@@ -4,11 +4,11 @@ import { warga } from '../../data/content.id';
 
 // Real app screens per warga feature card — order matches feature order.
 const wargaScreens = [
-  '/screens/tagihan.png',
-  '/screens/pengumuman.png',
-  '/screens/laporan.png',
-  '/screens/qr-akses.png',
-  '/screens/polling.png',
+  '/screens/tagihan.webp',
+  '/screens/pengumuman.webp',
+  '/screens/laporan.webp',
+  '/screens/qr-akses.webp',
+  '/screens/polling.webp',
 ];
 
 // Icon SVG paths extracted from pen.dev reference (Material Symbols Rounded, fill #08745A)
@@ -44,100 +44,51 @@ const icons = [
       </p>
     </div>
 
-    <!-- Carousel region (vertical) -->
-    <div
-      id="warga-carousel"
-      role="group"
-      aria-roledescription="carousel"
-      aria-label="Fitur untuk warga"
-      class="flex flex-row items-stretch gap-4 xl:gap-6"
-    >
-      <!-- Vertical track -->
-      <div
-        id="warga-track"
-        class="warga-track flex-1 min-w-0 flex flex-col gap-4 overflow-y-auto overscroll-y-contain h-[440px] sm:h-[420px] xl:h-[440px]"
-        style="scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;"
-      >
-        {warga.features.map((feat, i) => (
-          <div
-            id={`warga-slide-${i}`}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} dari 5: ${feat.title}`}
-            class="warga-slide flex-none w-full h-[440px] sm:h-[420px] xl:h-[440px] flex flex-col sm:flex-row rounded-[20px] overflow-hidden bg-white [box-shadow:0_2px_12px_0_rgba(0,0,0,0.07)]"
-            style="scroll-snap-align: start;"
-          >
-            <!-- Phone visual area: mint bg; phone is taller than the card so it crops at the bottom (screen reads big, like pen.dev) -->
-            <div class="bg-[#EEFBF5] flex justify-center items-start pt-6 xl:pt-9 overflow-hidden w-full h-[200px] sm:h-auto sm:w-[290px] xl:w-[390px] shrink-0">
-              <img
-                src={wargaScreens[i]}
-                alt={`Layar ${feat.title} di aplikasi Sahabat Warga`}
-                class="block h-auto w-[160px] sm:w-[260px] xl:w-[330px] shrink-0"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <!-- Card body -->
-            <div class="flex-1 min-w-0 flex flex-col justify-start sm:justify-center gap-3 sm:gap-4 p-5 sm:p-6 xl:p-12">
-              <!-- Icon tile -->
-              <div class="max-sm:hidden w-[48px] h-[48px] shrink-0 flex items-center justify-center bg-white rounded-[14px] [outline:1px_solid_#E3E7E5] [outline-offset:-0.5px]">
+    <!-- Feature cards: all visible at once (2 + 3 on desktop, 2 columns on phones) -->
+    <ul role="list" class="list-none m-0 p-0 grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-5 xl:gap-6">
+      {warga.features.map((feat, i) => (
+        <li
+          class:list={[
+            'group u-hover-lift flex flex-col overflow-hidden rounded-[20px] xl:rounded-[24px] bg-white [box-shadow:0_2px_12px_0_rgba(0,0,0,0.07)]',
+            i < 2 ? 'lg:col-span-3' : 'lg:col-span-2',
+            i === 4 && 'max-lg:col-span-2',
+          ]}
+        >
+          <!-- Phone is taller than this area, so it crops at the bottom -->
+          <div class="flex justify-center items-start overflow-hidden bg-[#EEFBF5] h-[150px] sm:h-[260px] xl:h-[300px] pt-1 sm:pt-3">
+            <img
+              src={wargaScreens[i]}
+              alt={`Layar ${feat.title} di aplikasi Sahabat Warga`}
+              width="960"
+              height="1612"
+              class="block h-auto shrink-0 w-[150px] sm:w-[270px] xl:w-[310px]"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="flex flex-1 flex-col gap-2 sm:gap-3 p-4 sm:p-6 xl:p-8">
+            <div class="flex items-start gap-3">
+              <div class="max-sm:hidden w-[44px] h-[44px] shrink-0 flex items-center justify-center bg-[#EEFBF5] rounded-[14px] u-icon-pop">
                 <svg
                   viewBox="0 0 14 14"
                   preserveAspectRatio="xMidYMid meet"
                   xmlns="http://www.w3.org/2000/svg"
-                  class="w-[24px] h-[24px] shrink-0"
+                  class="w-[22px] h-[22px] shrink-0"
                   aria-hidden="true"
                   set:html={icons[i]}
                 />
               </div>
-              <h3 class="text-[20px] xl:text-[28px] leading-tight xl:leading-[34px] font-bold tracking-[-0.4px] text-ink-900">
+              <h3 class="sm:self-center text-[16px] sm:text-[20px] xl:text-[22px] leading-snug font-bold tracking-[-0.3px] text-ink-900">
                 {feat.title}
               </h3>
-              <p class="text-[15px] xl:text-[17px] leading-[24px] xl:leading-[27px] text-text-secondary font-normal">
-                {feat.body}
-              </p>
             </div>
+            <p class="text-[14px] sm:text-[16px] leading-[21px] sm:leading-[26px] text-text-secondary font-normal">
+              {feat.body}
+            </p>
           </div>
-        ))}
-      </div>
-
-      <!-- Vertical controls rail: up / dots / down -->
-      <div class="flex flex-col items-center justify-center gap-4 shrink-0">
-        <!-- Up button -->
-        <button
-          id="warga-prev"
-          aria-label="Sebelumnya"
-          class="u-press flex items-center justify-center w-10 h-10 rounded-full bg-white [box-shadow:0_1px_6px_0_rgba(0,0,0,0.10)] text-ink-900 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand"
-        >
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" aria-hidden="true">
-            <path d="M5 12.5L10 7.5L15 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-
-        <!-- Dot indicators (vertical) -->
-        <div id="warga-dots" class="flex flex-col items-center gap-2" aria-label="Slide navigator">
-          {warga.features.map((feat, i) => (
-            <button
-              class="warga-dot w-2 h-2 rounded-full bg-[#C9D6D1] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand"
-              aria-label={`${i + 1} dari 5: ${feat.title}`}
-              aria-current={i === 0 ? 'true' : 'false'}
-              data-index={i}
-            />
-          ))}
-        </div>
-
-        <!-- Down button -->
-        <button
-          id="warga-next"
-          aria-label="Berikutnya"
-          class="u-press flex items-center justify-center w-10 h-10 rounded-full bg-white [box-shadow:0_1px_6px_0_rgba(0,0,0,0.10)] text-ink-900 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-brand"
-        >
-          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" aria-hidden="true">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
-    </div>
+        </li>
+      ))}
+    </ul>
 
     <!-- Sobi Highlight Block — unchanged -->
     <div class="w-full xl:h-[460px] flex flex-col xl:flex-row items-center xl:items-center gap-8 xl:gap-[64px] px-6 py-10 xl:pl-[72px] xl:pr-[56px] xl:py-0 bg-[#06372A] rounded-[32px] overflow-hidden">
@@ -159,7 +110,7 @@ const icons = [
       {/* Phone area */}
       <div class="w-full xl:w-[460px] xl:h-full shrink-0 flex justify-center items-start pt-0 xl:pt-[56px]">
         <img
-          src="/screens/sobi-chat.png"
+          src="/screens/sobi-chat.webp"
           alt="Percakapan dengan Sobi di aplikasi Sahabat Warga"
           class="block h-auto w-[220px] xl:w-[300px] shrink-0"
           loading="lazy"
@@ -171,184 +122,3 @@ const icons = [
 
   </div>
 </section>
-
-<style>
-  /* Hide scrollbar cross-browser while keeping scroll functionality */
-  .warga-track {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
-  }
-  .warga-track::-webkit-scrollbar {
-    display: none; /* Chrome/Safari/WebKit */
-  }
-
-  /* Active dot state (vertical rail: elongate vertically) */
-  .warga-dot[aria-current="true"] {
-    background-color: #08745A;
-    height: 20px;
-  }
-</style>
-
-<script>
-  (function () {
-    const SLIDE_COUNT = 5;
-    const INTERVAL_MS = 4000;
-
-    const track = document.getElementById('warga-track') as HTMLElement | null;
-    const prevBtn = document.getElementById('warga-prev') as HTMLButtonElement | null;
-    const nextBtn = document.getElementById('warga-next') as HTMLButtonElement | null;
-    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.warga-dot'));
-    const carousel = document.getElementById('warga-carousel') as HTMLElement | null;
-
-    if (!track || !prevBtn || !nextBtn || !carousel) return;
-
-    // Respect reduced motion: disable auto-advance and smooth scroll
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      track.style.scrollBehavior = 'auto';
-    }
-
-    // --- Slide height helper (vertical) ---
-    function getSlideHeight(): number {
-      const firstSlide = track!.querySelector<HTMLElement>('.warga-slide');
-      if (!firstSlide) return 0;
-      const style = window.getComputedStyle(track!);
-      const gap = parseFloat(style.rowGap) || 16;
-      return firstSlide.offsetHeight + gap;
-    }
-
-    // --- Current index detection via scroll position (vertical) ---
-    function getCurrentIndex(): number {
-      const slideH = getSlideHeight();
-      if (slideH === 0) return 0;
-      return Math.round(track!.scrollTop / slideH);
-    }
-
-    // --- Scroll to a specific index (vertical) ---
-    function scrollToIndex(index: number, smooth = true) {
-      const clampedIndex = Math.max(0, Math.min(SLIDE_COUNT - 1, index));
-      const slideH = getSlideHeight();
-      track!.style.scrollBehavior = (prefersReducedMotion || !smooth) ? 'auto' : 'smooth';
-      track!.scrollTop = clampedIndex * slideH;
-    }
-
-    // --- Update dot indicators ---
-    function updateDots(activeIndex: number) {
-      dots.forEach((dot, i) => {
-        const isActive = i === activeIndex;
-        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
-      });
-    }
-
-    // --- Observe scroll to sync dots ---
-    let scrollTimer: ReturnType<typeof setTimeout>;
-    track.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        updateDots(getCurrentIndex());
-      }, 80);
-    }, { passive: true });
-
-    // --- Prev / Next buttons ---
-    prevBtn.addEventListener('click', () => {
-      const current = getCurrentIndex();
-      const next = current <= 0 ? SLIDE_COUNT - 1 : current - 1;
-      scrollToIndex(next);
-    });
-
-    nextBtn.addEventListener('click', () => {
-      const current = getCurrentIndex();
-      const next = current >= SLIDE_COUNT - 1 ? 0 : current + 1;
-      scrollToIndex(next);
-    });
-
-    // --- Dot clicks ---
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => scrollToIndex(i));
-    });
-
-    // --- Keyboard navigation on carousel region (vertical: Up/Down) ---
-    carousel.addEventListener('keydown', (e: KeyboardEvent) => {
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        const current = getCurrentIndex();
-        scrollToIndex(current <= 0 ? SLIDE_COUNT - 1 : current - 1);
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        const current = getCurrentIndex();
-        scrollToIndex(current >= SLIDE_COUNT - 1 ? 0 : current + 1);
-      }
-    });
-
-    // --- Auto-advance ---
-    if (prefersReducedMotion) return; // no timer if reduced motion
-
-    let timer: ReturnType<typeof setInterval> | null = null;
-    let paused = false;
-
-    function startTimer() {
-      if (timer !== null) return;
-      timer = setInterval(() => {
-        if (paused) return;
-        const current = getCurrentIndex();
-        const next = current >= SLIDE_COUNT - 1 ? 0 : current + 1;
-        scrollToIndex(next);
-      }, INTERVAL_MS);
-    }
-
-    function stopTimer() {
-      if (timer !== null) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
-
-    function pause() {
-      paused = true;
-    }
-
-    function resume() {
-      paused = false;
-    }
-
-    // Pause on pointer hover
-    carousel.addEventListener('mouseenter', pause);
-    carousel.addEventListener('mouseleave', resume);
-
-    // Pause on focus within
-    carousel.addEventListener('focusin', pause);
-    carousel.addEventListener('focusout', resume);
-
-    // Pause when tab/window is hidden
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        pause();
-      } else {
-        resume();
-      }
-    });
-
-    // Pause when carousel is off-screen (IntersectionObserver)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            resume();
-            startTimer();
-          } else {
-            pause();
-            stopTimer();
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(carousel);
-
-    // Start auto-advance once visible check runs naturally via observer
-    // Also start immediately if already visible
-    if (carousel.getBoundingClientRect().top < window.innerHeight) {
-      startTimer();
-    }
-  })();
-</script>
