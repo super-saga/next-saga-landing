@@ -469,10 +469,20 @@ export interface FooterContact {
   email: string;
 }
 
+export interface FooterCompany {
+  name: string;
+  address: string;
+  /** Local format, as shown to visitors. */
+  phone: string;
+  /** International format for the tel: link. */
+  phoneHref: string;
+}
+
 export interface FooterContent {
   tagline: string;
   linkGroups: LinkGroup[];
   contact: FooterContact;
+  company: FooterCompany;
   legal: NavLink[];
   copyright: string;
 }
@@ -495,6 +505,13 @@ export const footer: FooterContent = {
   contact: {
     whatsapp: "https://wa.me/6285711187599",
     email: "hello@saga.co.id",
+  },
+  company: {
+    name: "PT Saga Tekno Studio",
+    address:
+      "3 Barokah Residence 21 Blok A, Kel. Jatimulya, Kec. Cilodong, Kota Depok 16413, Indonesia",
+    phone: "085711187599",
+    phoneHref: "tel:+6285711187599",
   },
   legal: [
     { label: "Kebijakan Privasi", href: "/privasi" },
