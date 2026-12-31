@@ -66,6 +66,8 @@ const wa = footer.contact.whatsapp;
             <li><strong>Data tamu:</strong> nama, nomor telepon, kendaraan, dan waktu kunjungan. Petugas keamanan dapat memotret wajah dan kartu identitas tamu di pos jika komunitas memintanya.</li>
             <li><strong>Verifikasi identitas pengurus:</strong> untuk pengurus yang mengelola rekening pencairan atau, di paket Enterprise, mengajukan dan menyetujui pencairan serta transfer, kami memproses KTP dan selfie (lihat bagian 4).</li>
             <li><strong>Data teknis:</strong> alamat IP, jenis perangkat, sistem operasi, dan log penggunaan layanan.</li>
+            <li><strong>Catatan login:</strong> nama pengguna, alamat IP, waktu, dan hasil setiap percobaan masuk, untuk mengenali akses yang tidak sah.</li>
+            <li><strong>Laporan crash:</strong> saat aplikasi mengalami galat, aplikasi mengirim jenis galat, letaknya di kode, pesan galat dari sistem operasi, model perangkat, versi sistem operasi, versi aplikasi, dan ID acak untuk pemasangan aplikasi itu.</li>
           </ul>
         </section>
 
@@ -126,8 +128,10 @@ const wa = footer.contact.whatsapp;
             <li><strong>Penyedia pembayaran:</strong> penyedia berizin seperti DOKU, untuk memproses pembayaran dan pencairan.</li>
             <li><strong>Penyedia AI:</strong> Anthropic memproses pesan yang Anda kirim ke Sobi, beserta data akun yang diperlukan untuk menjawabnya. Jangan kirim kata sandi, PIN, atau nomor identitas ke Sobi.</li>
             <li><strong>Google:</strong> untuk masuk dengan akun Google, pemeriksaan keaslian aplikasi, dan pengiriman notifikasi. Pendaftaran di aplikasi memakai Google reCAPTCHA, yang mengirim data perangkat dan aplikasi ke Google untuk membedakan orang dan bot.</li>
+            <li><strong>Google Firebase Crashlytics:</strong> menerima laporan crash agar kami dapat memperbaiki galat. Laporan disimpan 90 hari dan dapat diproses di luar Indonesia.</li>
             <li><strong>WhatsApp:</strong> untuk mengirim kode verifikasi dan pemberitahuan ke nomor Anda.</li>
             <li><strong>Penyedia infrastruktur:</strong> penyimpanan berkas (Cloudflare), pemantauan sistem (Axiom), dan peta (OpenStreetMap, yang menerima alamat IP Anda saat peta dibuka).</li>
+            <li><strong>PostHog:</strong> menyimpan setelan untuk menyalakan atau mematikan fitur. Server kami hanya mengambil setelan itu dan tidak mengirim data pribadi Anda ke PostHog.</li>
             <li><strong>Pihak berwenang:</strong> jika diwajibkan oleh hukum.</li>
           </ul>
           <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
@@ -147,6 +151,9 @@ const wa = footer.contact.whatsapp;
             <li>Data verifikasi identitas pengurus tetap disimpan untuk pencegahan penipuan dan kewajiban hukum.</li>
             <li>Catatan komunitas, seperti kas dan catatan keamanan, tetap menjadi milik komunitas.</li>
           </ul>
+          <p class="text-[var(--color-text-primary)] leading-relaxed mt-3">
+            Catatan login dan laporan crash dihapus otomatis setelah 90 hari, juga saat akun Anda masih aktif.
+          </p>
         </section>
 
         <!-- 8. Keamanan data -->
