@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Nav from '../components/sections/Nav.astro';
+import Footer from '../components/sections/Footer.astro';
 import { footer } from '../data/content.id';
 
 const email = footer.contact.email;
@@ -10,6 +12,7 @@ const wa = footer.contact.whatsapp;
   title="Kebijakan Privasi - Sahabat Warga"
   description="Kebijakan Privasi Sahabat Warga menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi data pribadi Anda."
 >
+  <Nav />
   <div class="min-h-screen bg-[var(--color-bg)] py-16 px-4">
     <div class="max-w-3xl mx-auto [overflow-wrap:anywhere]">
 
@@ -278,4 +281,5 @@ const wa = footer.contact.whatsapp;
 
     </div>
   </div>
+  <Footer />
 </Base>
