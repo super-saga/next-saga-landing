@@ -29,7 +29,7 @@ const wa = footer.contact.whatsapp;
         <p class="text-sm font-semibold text-[var(--color-primary)] uppercase tracking-widest mb-3">Sahabat Warga</p>
         <h1 class="text-4xl font-extrabold text-[var(--color-ink-900)] leading-tight mb-4">Kebijakan Privasi</h1>
         <p class="text-[var(--color-text-secondary)] text-base">
-          Terakhir diperbarui: 30 Desember 2026
+          Terakhir diperbarui: 31 Desember 2026
         </p>
       </header>
 
@@ -64,7 +64,7 @@ const wa = footer.contact.whatsapp;
             <li><strong>Konten yang Anda buat:</strong> laporan, pengumuman, polling, toko dan produk, ulasan, tiket bantuan, foto lampiran, dan percakapan dengan Sobi.</li>
             <li><strong>Lokasi:</strong> lokasi perangkat, termasuk lokasi akurat, hanya saat aplikasi dibuka dan Anda memakai fitur yang membutuhkannya (lihat bagian 3).</li>
             <li><strong>Data tamu:</strong> nama, nomor telepon, kendaraan, dan waktu kunjungan. Petugas keamanan dapat memotret wajah dan kartu identitas tamu di pos jika komunitas memintanya.</li>
-            <li><strong>Verifikasi identitas pengurus:</strong> untuk pengurus yang mengelola rekening pencairan, kami memproses KTP dan selfie (lihat bagian 4).</li>
+            <li><strong>Verifikasi identitas pengurus:</strong> untuk pengurus yang mengelola rekening pencairan atau, di paket Enterprise, mengajukan dan menyetujui pencairan serta transfer, kami memproses KTP dan selfie (lihat bagian 4).</li>
             <li><strong>Data teknis:</strong> alamat IP, jenis perangkat, sistem operasi, dan log penggunaan layanan.</li>
           </ul>
         </section>
@@ -77,7 +77,7 @@ const wa = footer.contact.whatsapp;
           </p>
           <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
             <li><strong>Lokasi:</strong> dikirim saat Anda menekan tombol darurat agar petugas tahu posisi Anda, saat satpam memulai tugas dan melakukan patroli, dan saat pengurus menandai titik di peta. Kami tidak mengambil lokasi di latar belakang.</li>
-            <li><strong>Kamera dan foto:</strong> untuk memindai kode QR, melampirkan foto, foto absen satpam, foto tamu, dan verifikasi identitas pengurus.</li>
+            <li><strong>Kamera dan foto:</strong> untuk memindai kode QR, melampirkan foto, foto absen satpam, foto tamu, verifikasi identitas pengurus, dan selfie pengurus saat mengajukan pencairan atau transfer di paket Enterprise.</li>
             <li><strong>Sidik jari dan pengenalan wajah perangkat:</strong> dipakai untuk membuka aplikasi dan menyetujui transaksi. Data biometrik tetap berada di perangkat Anda dan tidak pernah kami terima. Kami hanya menyimpan kunci publik yang dibuat perangkat.</li>
             <li><strong>Notifikasi:</strong> untuk memberi tahu Anda tentang tagihan, pengumuman, tamu, dan keadaan darurat.</li>
           </ul>
@@ -87,13 +87,15 @@ const wa = footer.contact.whatsapp;
         <section>
           <h2 class="text-2xl font-bold text-[var(--color-ink-900)] mb-4">4. Verifikasi Identitas Pengurus</h2>
           <p class="text-[var(--color-text-primary)] leading-relaxed mb-4">
-            Verifikasi ini hanya untuk pengurus yang menambahkan atau menyetujui rekening pencairan dana, untuk mencegah penipuan.
+            Verifikasi ini untuk mencegah penipuan. Ini hanya berlaku bagi pengurus yang menambahkan atau menyetujui rekening pencairan dana dan, di komunitas paket Enterprise, bagi pengurus yang mengajukan atau menyetujui pencairan dan transfer.
           </p>
           <ul class="list-disc pl-6 space-y-2 text-[var(--color-text-primary)]">
             <li>KTP dibaca di perangkat Anda. Foto KTP utuh tidak dikirim ke server kami.</li>
             <li>Selfie dan potongan foto wajah dari KTP dikirim ke server kami untuk memastikan wajahnya asli dan cocok. Potongan foto dari KTP tidak disimpan.</li>
             <li>Kami menyimpan nama sesuai KTP, tanggal lahir, empat digit terakhir NIK, dan kode acak hasil pengolahan NIK. NIK lengkap tidak kami simpan.</li>
-            <li>Selfie disimpan dalam keadaan terenkripsi, hanya dapat dilihat oleh peninjau yang berwenang, dan dihapus setelah 90 hari.</li>
+            <li>Selfie verifikasi identitas disimpan dalam keadaan terenkripsi, hanya dapat dilihat oleh peninjau yang berwenang, dan dihapus setelah 90 hari.</li>
+            <li>Di komunitas paket Enterprise, pengurus mengambil selfie setiap kali mengajukan pencairan atau transfer, dan saat menyalakan pencairan otomatis. Kami memeriksa bahwa wajahnya asli dan membandingkannya dengan selfie verifikasi identitas.</li>
+            <li>Selfie pengajuan itu disimpan dalam keadaan terenkripsi bersama catatan transaksi (akun, waktu, nominal, dan tujuan), termasuk jika pemeriksaannya gagal. Selfie hanya dapat dibuka oleh tim risiko dan admin Sahabat Warga, setiap pembukaan dicatat, dan selfie dihapus setelah 1 tahun. Catatan transaksinya tetap disimpan.</li>
           </ul>
         </section>
 
