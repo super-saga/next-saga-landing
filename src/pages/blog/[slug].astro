@@ -61,24 +61,24 @@ const articleJsonLd = {
   <main class="bg-bg">
 
     <!-- ========== ARTICLE HEADER ========== -->
-    <div class="bg-white pb-0">
+    <div class="bg-gelap pb-10 lg:pb-14">
       <div class="px-4 sm:px-8 lg:px-[120px] pt-10 lg:pt-[40px] flex flex-col gap-12 items-center">
 
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="w-full flex items-center gap-2 flex-wrap">
-          <a href="/blog/" class="text-[14px] font-semibold text-[#6B7672] no-underline hover:text-text-primary whitespace-nowrap">Blog</a>
+          <a href="/blog/" class="text-[14px] font-semibold text-abu-terang no-underline hover:text-white whitespace-nowrap">Blog</a>
           <svg viewBox="0 0 14 14" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M7.75537 7l-2.47803-2.47803q-0.08203-0.08203-0.08886-0.19824-0.00342-0.11963 0.08886-0.21191 0.09229-0.0957 0.20508-0.09571 0.11279 0 0.2085 0.09571l2.56006 2.56005q0.0752 0.0752 0.10595 0.15381 0.03076 0.07861 0.03077 0.17432 0 0.0957-0.03077 0.17432-0.03076 0.07861-0.10595 0.1538l-2.56006 2.56006q-0.08203 0.08203-0.20166 0.08887-0.11963 0.00684-0.21192-0.08887-0.09229-0.09229-0.09228-0.20507 0-0.11279 0.09228-0.20508l2.47803-2.47803z" fill="#98A29E"/>
+            <path d="M7.75537 7l-2.47803-2.47803q-0.08203-0.08203-0.08886-0.19824-0.00342-0.11963 0.08886-0.21191 0.09229-0.0957 0.20508-0.09571 0.11279 0 0.2085 0.09571l2.56006 2.56005q0.0752 0.0752 0.10595 0.15381 0.03076 0.07861 0.03077 0.17432 0 0.0957-0.03077 0.17432-0.03076 0.07861-0.10595 0.1538l-2.56006 2.56006q-0.08203 0.08203-0.20166 0.08887-0.11963 0.00684-0.21192-0.08887-0.09229-0.09229-0.09228-0.20507 0-0.11279 0.09228-0.20508l2.47803-2.47803z" fill="#7E9188"/>
           </svg>
           {categoryName && (
             <>
-              <a href={tagUrl(categorySlug)} class="text-[14px] font-semibold text-[#6B7672] no-underline hover:text-text-primary whitespace-nowrap">{categoryName}</a>
+              <a href={tagUrl(categorySlug)} class="text-[14px] font-semibold text-abu-terang no-underline hover:text-white whitespace-nowrap">{categoryName}</a>
               <svg viewBox="0 0 14 14" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M7.75537 7l-2.47803-2.47803q-0.08203-0.08203-0.08886-0.19824-0.00342-0.11963 0.08886-0.21191 0.09229-0.0957 0.20508-0.09571 0.11279 0 0.2085 0.09571l2.56006 2.56005q0.0752 0.0752 0.10595 0.15381 0.03076 0.07861 0.03077 0.17432 0 0.0957-0.03077 0.17432-0.03076 0.07861-0.10595 0.1538l-2.56006 2.56006q-0.08203 0.08203-0.20166 0.08887-0.11963 0.00684-0.21192-0.08887-0.09229-0.09229-0.09228-0.20507 0-0.11279 0.09228-0.20508l2.47803-2.47803z" fill="#98A29E"/>
+                <path d="M7.75537 7l-2.47803-2.47803q-0.08203-0.08203-0.08886-0.19824-0.00342-0.11963 0.08886-0.21191 0.09229-0.0957 0.20508-0.09571 0.11279 0 0.2085 0.09571l2.56006 2.56005q0.0752 0.0752 0.10595 0.15381 0.03076 0.07861 0.03077 0.17432 0 0.0957-0.03077 0.17432-0.03076 0.07861-0.10595 0.1538l-2.56006 2.56006q-0.08203 0.08203-0.20166 0.08887-0.11963 0.00684-0.21192-0.08887-0.09229-0.09229-0.09228-0.20507 0-0.11279 0.09228-0.20508l2.47803-2.47803z" fill="#7E9188"/>
               </svg>
             </>
           )}
-          <span class="text-[14px] font-semibold text-[#0F1A17] line-clamp-1">{post.title}</span>
+          <span class="text-[14px] font-semibold text-white line-clamp-1">{post.title}</span>
         </nav>
 
         <!-- Title column: category chip + title + excerpt + author row -->
@@ -86,19 +86,19 @@ const articleJsonLd = {
 
           <!-- Category chip -->
           {categoryName && (
-            <div class="flex items-center px-[14px] py-[6px] bg-[#C9F5E4] rounded-full">
-              <span class="text-[12px] font-bold tracking-[1px] text-[#06372A] uppercase whitespace-nowrap">{categoryName}</span>
+            <div class="flex items-center px-[14px] py-[6px] bg-[#1E3A2E] rounded-full">
+              <span class="text-[12px] font-bold tracking-[1px] text-hijau-muda uppercase whitespace-nowrap">{categoryName}</span>
             </div>
           )}
 
           <!-- Title -->
-          <h1 class="font-sans text-[36px] lg:text-[56px] font-extrabold leading-[1.1] lg:leading-[62px] tracking-[-1.6px] text-[#0F1A17] text-center w-full">
+          <h1 class="font-sans text-[36px] lg:text-[56px] font-extrabold leading-[1.1] lg:leading-[62px] tracking-[-1.6px] text-white text-center w-full">
             {post.title}
           </h1>
 
           <!-- Excerpt -->
           {post.excerpt && (
-            <p class="font-sans text-[17px] lg:text-[19px] leading-[28px] lg:leading-[30px] text-[#6B7672] font-normal text-center w-full lg:w-[720px]">
+            <p class="font-sans text-[17px] lg:text-[19px] leading-[28px] lg:leading-[30px] text-abu-terang font-normal text-center w-full lg:w-[720px]">
               {post.excerpt}
             </p>
           )}
@@ -119,8 +119,8 @@ const articleJsonLd = {
                 </div>
               )}
               <div class="flex flex-col gap-0.5">
-                <span class="font-sans text-[15px] font-bold text-[#0F1A17] whitespace-nowrap">{author.name}</span>
-                <span class="font-sans text-[13px] text-[#6B7672] whitespace-nowrap">
+                <span class="font-sans text-[15px] font-bold text-white whitespace-nowrap">{author.name}</span>
+                <span class="font-sans text-[13px] text-abu-terang whitespace-nowrap">
                   {[date, minsRead].filter(Boolean).join(' · ')}
                 </span>
               </div>
@@ -226,11 +226,11 @@ const articleJsonLd = {
         <!-- In-article ad (renders only when AdSense is configured) -->
         <AdSlot slot={ADSENSE_SLOT_ARTICLE} />
 
-        <!-- CTA Card: "Siap beralih ke iuran digital?" -->
-        <div class="w-full flex flex-col sm:flex-row items-start sm:items-center gap-6 px-8 py-7 bg-[#06372A] rounded-[24px]">
+        <!-- CTA Card: "Iuran tertagih sendiri, kas terbuka untuk warga." -->
+        <div class="w-full flex flex-col sm:flex-row items-start sm:items-center gap-6 px-8 py-7 bg-ink-900 rounded-[24px]">
           <div class="flex flex-col gap-1.5 flex-1">
-            <p class="font-sans text-[22px] font-extrabold tracking-[-0.4px] text-white">Siap beralih ke iuran digital?</p>
-            <p class="font-sans text-[15px] leading-[23px] text-[#C9F5E4]">Buat komunitas gratis dan kirim tagihan pertama dalam hitungan menit.</p>
+            <p class="font-sans text-[22px] font-extrabold tracking-[-0.4px] text-white">Iuran tertagih sendiri, kas terbuka untuk warga.</p>
+            <p class="font-sans text-[15px] leading-[23px] text-[#C9F5E4]">Gratis sampai 40 user. Warga tidak bayar aplikasi.</p>
           </div>
           <a
             href="#mulai"

@@ -1,0 +1,36 @@
+---
+// Dark page header shared by Ketentuan, Privasi and Hapus akun.
+interface Props { judul: string; diperbarui: string; aktif: 'ketentuan' | 'privasi' | 'hapus-akun' }
+const { judul, diperbarui, aktif } = Astro.props;
+const tab = [
+  { id: 'ketentuan', label: 'Ketentuan', href: '/ketentuan' },
+  { id: 'privasi', label: 'Privasi', href: '/privasi' },
+  { id: 'hapus-akun', label: 'Hapus akun', href: '/hapus-akun' },
+];
+---
+<header class="lk">
+  <div class="lk__isi">
+    <p class="lk__alis">Legal</p>
+    <h1>{judul}</h1>
+    <p class="lk__sub">{diperbarui}</p>
+    <nav class="lk__tab" aria-label="Halaman legal">
+      {tab.map((t) => (<a href={t.href} class:list={[t.id === aktif && 'aktif']} aria-current={t.id === aktif ? 'page' : undefined}>{t.label}</a>))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .lk { background: var(--color-gelap); color: #fff; font-family: var(--font-sans); }
+  .lk__isi { max-width: 1196px; margin: 0 auto; padding: 24px 20px 36px; display: flex; flex-direction: column; gap: 14px; }
+  .lk__alis { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: var(--color-hijau-muda); }
+  .lk h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; }
+  .lk__sub { margin: 0; font-size: 15px; color: var(--color-abu-terang); }
+  .lk__tab { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .lk__tab a { padding: 8px 16px; border-radius: 999px; background: #1E3A2E; color: var(--color-hijau-muda); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .lk__tab a.aktif { background: #fff; color: var(--color-ink-900); }
+  @media (min-width: 1024px) {
+    .lk__isi { padding: 56px 48px 72px; gap: 18px; }
+    .lk h1 { font-size: 56px; letter-spacing: -1.3px; }
+    .lk__sub { font-size: 18px; }
+  }
+</style>
