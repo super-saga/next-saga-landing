@@ -1,4 +1,5 @@
 ---
+import { coverAttrs } from '../../lib/cover';
 export const prerender = false;
 
 import Base from '../../layouts/Base.astro';
@@ -203,7 +204,7 @@ const SVG_MANAGE_SEARCH = `M2.04053 10.47607q-0.12305 0-0.2085-0.08203-0.08203-0
                   <div class="w-[104px] h-[78px] sm:w-[232px] sm:h-[156px] shrink-0 rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#EEF1EF]">
                     {cover ? (
                       <img
-                        src={cover}
+                        {...coverAttrs(cover, "(min-width: 640px) 232px, 104px")}
                         alt={post.title ?? ''}
                         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                         loading="lazy"
@@ -420,7 +421,7 @@ const SVG_MANAGE_SEARCH = `M2.04053 10.47607q-0.12305 0-0.2085-0.08203-0.08203-0
                     <div class="w-full h-[232px] rounded-[20px] overflow-hidden bg-[#EEF1EF] shrink-0">
                       {cover ? (
                         <img
-                          src={cover}
+                          {...coverAttrs(cover, "(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw")}
                           alt={post.title ?? ''}
                           class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                           loading="lazy"
