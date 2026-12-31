@@ -1,0 +1,68 @@
+---
+// Table of contents built in the browser from the page's own <h2> headings:
+// a sticky column on desktop, a collapsed list on phones.
+---
+<aside class="ltoc" data-legal-toc>
+  <details>
+    <summary>Daftar isi<span aria-hidden="true">+</span></summary>
+    <ol></ol>
+  </details>
+</aside>
+
+<style is:global>
+  .legal-grid { max-width: 1100px; margin: 0 auto; }
+  .ltoc { font-family: var(--font-sans); margin-bottom: 32px; }
+  .ltoc details { background: var(--color-krem-2); border-radius: 14px; padding: 0 16px; }
+  .ltoc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 15px; font-weight: 700; color: var(--color-ink-900); }
+  .ltoc summary::-webkit-details-marker { display: none; }
+  .ltoc summary span { font-size: 22px; font-weight: 500; color: var(--color-text-secondary); }
+  .ltoc ol { list-style: none; margin: 0; padding: 0 0 14px; display: flex; flex-direction: column; gap: 10px; }
+  .ltoc a { color: var(--color-ink-900); text-decoration: none; font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .ltoc a:hover, .ltoc a.aktif { color: var(--color-hijau-tua); font-weight: 700; }
+  .legal-grid h2 { scroll-margin-top: 96px; }
+  @media (min-width: 1024px) {
+    .legal-grid { display: grid; grid-template-columns: 260px minmax(0, 760px); column-gap: 80px; align-items: start; }
+    .legal-grid > :not(.ltoc) { grid-column: 2; }
+    .ltoc { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 104px; margin: 0; }
+    .ltoc details { background: transparent; padding: 0; }
+    .ltoc summary { pointer-events: none; padding: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-text-secondary); }
+    .ltoc summary span { display: none; }
+  }
+</style>
+
+<script>
+  const toc = document.querySelector<HTMLElement>('[data-legal-toc]');
+  const grid = toc?.closest('.legal-grid');
+  if (toc && grid) {
+    const details = toc.querySelector('details')!;
+    const list = toc.querySelector('ol')!;
+    const besar = window.matchMedia('(min-width: 1024px)');
+    const atur = () => { details.open = besar.matches; };
+    atur();
+    besar.addEventListener('change', atur);
+    const judul = Array.from(grid.querySelectorAll<HTMLElement>('h2'));
+    const tautan: HTMLAnchorElement[] = [];
+    judul.forEach((h, i) => {
+      if (!h.id) h.id = `bagian-${i + 1}`;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent?.trim() ?? '';
+      a.addEventListener('click', () => { if (!besar.matches) details.open = false; });
+      li.append(a);
+      list.append(li);
+      tautan.push(a);
+    });
+    if (judul.length === 0) toc.remove();
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const i = judul.indexOf(e.target as HTMLElement);
+          tautan.forEach((a, n) => a.classList.toggle('aktif', n === i));
+        }
+      }, { rootMargin: '-100px 0px -70% 0px' });
+      judul.forEach((h) => io.observe(h));
+    }
+  }
+</script>

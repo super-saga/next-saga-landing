@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/sections/Nav.astro';
 import Footer from '../components/sections/Footer.astro';
+import LegalKepala from '../components/legal/LegalKepala.astro';
+import LegalToc from '../components/legal/LegalToc.astro';
 import { footer } from '../data/content.id';
 
 const email = footer.contact.email;
@@ -17,28 +19,12 @@ const waRequest = `${wa}?text=${encodeURIComponent('Saya ingin menghapus akun Sa
   description="Cara menghapus akun Sahabat Warga beserta datanya, langsung di aplikasi atau lewat email dan WhatsApp."
 >
   <Nav />
-  <div class="min-h-screen bg-[var(--color-bg)] py-16 px-4">
-    <div class="max-w-3xl mx-auto [overflow-wrap:anywhere]">
+  <LegalKepala judul="Hapus Akun Sahabat Warga" diperbarui="Terakhir diperbarui: 24 Desember 2026" aktif="hapus-akun" />
+  <div class="min-h-screen bg-white py-10 lg:py-16 px-5 lg:px-12">
+    <div class="legal-grid [overflow-wrap:anywhere]">
 
-      <!-- Back link -->
-      <a
-        href="/"
-        class="inline-flex items-center gap-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors mb-10"
-      >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Kembali ke beranda
-      </a>
+      <LegalToc />
 
-      <!-- Header -->
-      <header class="mb-12">
-        <p class="text-sm font-semibold text-[var(--color-primary)] uppercase tracking-widest mb-3">Sahabat Warga</p>
-        <h1 class="text-4xl font-extrabold text-[var(--color-ink-900)] leading-tight mb-4">Hapus Akun Sahabat Warga</h1>
-        <p class="text-[var(--color-text-secondary)] text-base">
-          Terakhir diperbarui: 24 Desember 2026
-        </p>
-      </header>
 
       <!-- Article body -->
       <article class="space-y-12">

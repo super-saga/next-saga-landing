@@ -44,8 +44,8 @@ for (const [name, count] of categoryMap) {
   categories.push({ name, count });
 }
 
-const popularChips = ['laporan kas', 'QRIS', 'undangan tamu', 'pencairan dana', 'polling warga'];
-const popularTopics = ['#Iuran', '#Laporan kas', '#QRIS', '#Keamanan', '#Pengurus RT', '#UMKM', '#Polling', '#Pencairan dana'];
+const popularChips = ['laporan kas', 'virtual account', 'undangan tamu', 'pencairan dana', 'polling warga'];
+const popularTopics = ['#Iuran', '#Laporan kas', '#Pembayaran', '#Keamanan', '#Pengurus', '#UMKM', '#Polling', '#Pencairan dana'];
 const suggestionChips = ['iuran', 'laporan kas', 'tagihan'];
 
 // SVG paths (reused from ref)
@@ -66,21 +66,21 @@ const SVG_MANAGE_SEARCH = `M2.04053 10.47607q-0.12305 0-0.2085-0.08203-0.08203-0
   <Nav />
 
   {/* ─── Search Header ──────────────────────────────────────────────────── */}
-  <header class="bg-white border-b border-[#E3E7E5]">
+  <header class="bg-gelap">
     <div class="px-4 sm:px-6 lg:px-[120px] pt-[40px] pb-[48px] flex flex-col gap-[28px]">
 
       {/* Breadcrumb */}
       <nav class="flex flex-row items-center gap-[8px]" aria-label="Breadcrumb">
         <a
           href="/blog/"
-          class="text-[14px] font-semibold text-[#6B7672] no-underline hover:text-[#2A3733] transition-colors whitespace-nowrap"
+          class="text-[14px] font-semibold text-abu-terang no-underline hover:text-white transition-colors whitespace-nowrap"
         >
           Blog
         </a>
         <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" class="w-[16px] h-[16px] shrink-0" aria-hidden="true">
           <path d={SVG_CHEVRON_RIGHT} fill="#98A29E" />
         </svg>
-        <span class="text-[14px] font-semibold text-[#0F1A17] whitespace-nowrap">Pencarian</span>
+        <span class="text-[14px] font-semibold text-white whitespace-nowrap">Pencarian</span>
       </nav>
 
       {/* Search Field */}
@@ -101,7 +101,7 @@ const SVG_MANAGE_SEARCH = `M2.04053 10.47607q-0.12305 0-0.2085-0.08203-0.08203-0
         {q && (
           <a
             href="/blog/search"
-            class="w-[36px] h-[36px] shrink-0 flex items-center justify-center bg-[#EEF1EF] rounded-full hover:bg-[#E3E7E5] transition-colors"
+            class="w-[36px] h-[36px] shrink-0 flex items-center justify-center bg-[#1A2B24] rounded-full hover:bg-[#1E3A2E] transition-colors"
             aria-label="Hapus pencarian"
           >
             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" aria-hidden="true">
@@ -111,7 +111,7 @@ const SVG_MANAGE_SEARCH = `M2.04053 10.47607q-0.12305 0-0.2085-0.08203-0.08203-0
         )}
         <button
           type="submit"
-          class="h-[52px] px-[28px] shrink-0 bg-[#0E9F76] rounded-full text-[16px] font-bold text-white whitespace-nowrap hover:opacity-90 transition-opacity"
+          class="h-[52px] px-[28px] shrink-0 bg-[#0E9F76] rounded-full text-[16px] font-bold text-[#14261E] whitespace-nowrap hover:opacity-90 transition-opacity"
         >
           Cari
         </button>
@@ -119,11 +119,11 @@ const SVG_MANAGE_SEARCH = `M2.04053 10.47607q-0.12305 0-0.2085-0.08203-0.08203-0
 
       {/* Popular search chips */}
       <div class="flex flex-row flex-wrap items-center gap-[8px]">
-        <span class="text-[14px] font-semibold text-[#98A29E] whitespace-nowrap">Populer:</span>
+        <span class="text-[14px] font-semibold text-[#7E9188] whitespace-nowrap">Populer:</span>
         {popularChips.map((chip) => (
           <a
             href={`/blog/search?q=${encodeURIComponent(chip)}`}
-            class="inline-flex h-[34px] items-center px-[14px] bg-[#F6F7F6] rounded-full text-[13px] font-semibold text-[#2A3733] whitespace-nowrap hover:bg-[#EEF1EF] transition-colors no-underline"
+            class="inline-flex h-[34px] items-center px-[14px] bg-[#1A2B24] rounded-full text-[13px] font-semibold text-white whitespace-nowrap hover:bg-[#1E3A2E] transition-colors no-underline"
           >
             {chip}
           </a>

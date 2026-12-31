@@ -61,19 +61,19 @@ const canonical = new URL(tagUrl(slug), Astro.site).toString();
   <Nav />
 
   {/* ─── Page Header ─────────────────────────────────────────────────── */}
-  <header class="bg-surface border-b border-border">
+  <header class="bg-gelap">
     <div class="px-4 sm:px-6 lg:px-[120px] pt-[88px] pb-[48px] flex flex-col gap-[40px]">
 
       {/* Top row: title group */}
       <div class="flex flex-col gap-[16px] lg:w-[720px]">
-        <p class="text-[13px] font-bold tracking-[1.2px] text-text-brand uppercase">
+        <p class="text-[13px] font-bold tracking-[1.2px] text-hijau-muda uppercase">
           TOPIK
         </p>
-        <h1 class="text-[36px] lg:text-[56px] leading-[1.1] lg:leading-[62px] font-extrabold tracking-[-1px] lg:tracking-[-1.6px] text-ink-900">
+        <h1 class="text-[36px] lg:text-[56px] leading-[1.1] lg:leading-[62px] font-extrabold tracking-[-1px] lg:tracking-[-1.6px] text-white">
           {tagName}
         </h1>
         {tagDescription && (
-          <p class="text-[16px] lg:text-[18px] leading-[29px] text-text-secondary font-normal">
+          <p class="text-[16px] lg:text-[18px] leading-[29px] text-abu-terang font-normal">
             {tagDescription}
           </p>
         )}
@@ -81,11 +81,11 @@ const canonical = new URL(tagUrl(slug), Astro.site).toString();
 
       {/* Category chips */}
       {chips.length > 0 && (
-        <div class="border-t border-border pt-[24px] flex flex-row flex-wrap gap-[8px]">
+        <div class="border-t border-[#2C4439] pt-[24px] flex flex-row flex-wrap gap-[8px]">
           {/* "Semua" chip - inactive on tag pages */}
           <a
             href="/blog/"
-            class="inline-flex h-[40px] items-center px-[18px] rounded-full bg-surface outline outline-1 outline-border text-[14px] font-semibold text-ink-700 whitespace-nowrap hover:bg-bg transition-colors"
+            class="inline-flex h-[40px] items-center px-[18px] rounded-full bg-[#1A2B24] text-[14px] font-semibold text-white whitespace-nowrap hover:bg-[#1E3A2E] transition-colors"
           >
             Semua
           </a>
@@ -97,8 +97,8 @@ const canonical = new URL(tagUrl(slug), Astro.site).toString();
                 href={tagUrl(chipSlug)}
                 class={
                   isActive
-                    ? 'inline-flex h-[40px] items-center px-[18px] rounded-full bg-ink-900 text-[14px] font-semibold text-surface whitespace-nowrap'
-                    : 'inline-flex h-[40px] items-center px-[18px] rounded-full bg-surface outline outline-1 outline-border text-[14px] font-semibold text-ink-700 whitespace-nowrap hover:bg-bg transition-colors'
+                    ? 'inline-flex h-[40px] items-center px-[18px] rounded-full bg-white text-[14px] font-semibold text-ink-900 whitespace-nowrap'
+                    : 'inline-flex h-[40px] items-center px-[18px] rounded-full bg-[#1A2B24] text-[14px] font-semibold text-white whitespace-nowrap hover:bg-[#1E3A2E] transition-colors'
                 }
                 aria-current={isActive ? 'page' : undefined}
               >
@@ -109,10 +109,10 @@ const canonical = new URL(tagUrl(slug), Astro.site).toString();
         </div>
       )}
       {chips.length === 0 && (
-        <div class="border-t border-border pt-[24px] flex flex-row gap-[8px]">
+        <div class="border-t border-[#2C4439] pt-[24px] flex flex-row gap-[8px]">
           <a
             href="/blog/"
-            class="inline-flex h-[40px] items-center px-[18px] rounded-full bg-surface outline outline-1 outline-border text-[14px] font-semibold text-ink-700 whitespace-nowrap hover:bg-bg transition-colors"
+            class="inline-flex h-[40px] items-center px-[18px] rounded-full bg-[#1A2B24] text-[14px] font-semibold text-white whitespace-nowrap hover:bg-[#1E3A2E] transition-colors"
           >
             Semua
           </a>
