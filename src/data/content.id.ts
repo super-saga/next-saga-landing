@@ -60,14 +60,13 @@ export interface NavContent {
 export const nav: NavContent = {
   brand: "Sahabat Warga",
   links: [
+    { label: "Sehari di komunitas", href: "/#sehari" },
     { label: "Fitur", href: "/#fitur" },
-    { label: "Untuk Pengurus", href: "/#untuk-pengurus" },
-    { label: "Untuk Warga", href: "/#untuk-warga" },
     { label: "Harga", href: "/#harga" },
     { label: "Blog", href: "/blog/" },
     { label: "FAQ", href: "/#faq" },
   ],
-  primaryCta: { label: "Buat Komunitas" },
+  primaryCta: { label: "Buat komunitas gratis" },
 };
 
 // ---------------------------------------------------------------------------
@@ -488,14 +487,13 @@ export interface FooterContent {
 }
 
 export const footer: FooterContent = {
-  tagline: "Sahabat untuk setiap lingkungan.",
+  tagline: "Kas jelas, warga tenang.",
   linkGroups: [
     {
       heading: "Navigasi",
       links: [
+        { label: "Sehari di komunitas", href: "/#sehari" },
         { label: "Fitur", href: "/#fitur" },
-        { label: "Untuk Pengurus", href: "/#untuk-pengurus" },
-        { label: "Untuk Warga", href: "/#untuk-warga" },
         { label: "Harga", href: "/#harga" },
         { label: "Blog", href: "/blog/" },
         { label: "FAQ", href: "/#faq" },
@@ -518,5 +516,5 @@ export const footer: FooterContent = {
     { label: "Syarat & Ketentuan", href: "/ketentuan" },
     { label: "Hapus Akun", href: "/hapus-akun" },
   ],
-  copyright: "© 2026 Sahabat Warga by Saga.",
+  copyright: "© 2027 Sahabat Warga.",
 };

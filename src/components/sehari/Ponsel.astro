@@ -1,0 +1,35 @@
+---
+// Phone mockup that plays a short, silent, looping screen recording of the app.
+// The video only loads and plays while it is on screen; visitors who ask for
+// reduced motion get the still poster.
+interface Props { layar: string; alt: string; gelap?: boolean }
+const { layar, alt, gelap = false } = Astro.props;
+---
+<div class:list={['ponsel', gelap && 'ponsel--gelap']}>
+  <video class="ponsel__layar" muted loop playsinline preload="none" poster={`/video/fitur/${layar}.webp`} data-src={`/video/fitur/${layar}.mp4`} aria-label={alt} width="480" height="956"></video>
+</div>
+
+<style>
+  .ponsel { width: 100%; max-width: 250px; border-radius: 38px; padding: 9px; background: #14261E; }
+  .ponsel--gelap { background: #000; }
+  .ponsel__layar { display: block; width: 100%; height: auto; aspect-ratio: 402 / 800; border-radius: 30px; background: #fff; object-fit: cover; }
+</style>
+
+<script>
+  const diam = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('video.ponsel__layar');
+  if (!diam && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) {
+          if (!v.src && v.dataset.src) v.src = v.dataset.src;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }
+    }, { threshold: 0.35 });
+    videos.forEach((v) => io.observe(v));
+  }
+</script>

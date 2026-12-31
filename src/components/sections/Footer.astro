@@ -1,195 +1,114 @@
 ---
-import { footer, nav } from '../../data/content.id';
-import { WA_URL } from '../../config';
+import { footer } from '../../data/content.id';
+import { WA_URL, STORE_LIVE } from '../../config';
+const waTeks = `${WA_URL}?text=${encodeURIComponent('Halo admin Sahabat Warga, saya mau tanya.')}`;
 ---
 
-<footer class="bg-surface border-t border-border">
-  {/* Desktop layout — pixel-matches 15-footer.html reference at 1440px */}
-  <div class="flex flex-col gap-[56px] px-[120px] pt-[72px] pb-[40px]">
-
-    {/* ── Top row: brand block (left) + links block (right) ── */}
-    <div class="flex flex-row justify-between items-start w-full">
-
-      {/* Brand block */}
-      <div class="flex flex-col gap-[20px] items-start shrink-0">
-        {/* Logo lockup */}
-        <a href="/" class="flex flex-row items-center no-underline" aria-label="Sahabat Warga beranda">
-          <img
-            src="/brand/sw-horizontal.svg"
-            alt="Sahabat Warga"
-            width="221"
-            height="40"
-            class="h-10 w-auto object-contain"
-          />
-        </a>
-        {/* Tagline */}
-        <p class="text-[18px] leading-normal font-medium text-text-secondary whitespace-nowrap font-sans m-0">
-          {footer.tagline}
-        </p>
-        {/* Primary CTA */}
-        <a
-          href="#mulai"
-          data-open="waitlist"
-          class="inline-flex items-center justify-center h-[52px] px-[28px] bg-primary text-white font-sans font-bold text-base leading-none rounded-full whitespace-nowrap no-underline hover:opacity-90 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
-        >
-          Buat Komunitas
-        </a>
+<footer class="ft">
+  <div class="ft__isi">
+    <div class="ft__atas">
+      <div class="ft__merek">
+        <a href="/" aria-label="Sahabat Warga beranda"><img src="/brand/sw-horizontal-white.svg" alt="Sahabat Warga" width="188" height="34" /></a>
+        <p>{footer.tagline}</p>
       </div>
+      <nav aria-label="Tautan footer">
+        <ul class="ft__tautan">
+          {footer.linkGroups[0].links.map((link) => (<li><a href={link.href} class="u-underline">{link.label}</a></li>))}
+        </ul>
+      </nav>
+    </div>
 
-      {/* Links block — nav row stacked above contact row, aligned end */}
-      <div class="flex flex-col gap-[36px] items-end shrink-0">
-
-        {/* Nav links — single flat row */}
-        <nav aria-label="Tautan footer">
-          <ul class="flex flex-row items-center gap-[36px] list-none m-0 p-0">
-            {footer.linkGroups[0].links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  class="text-[16px] leading-normal font-semibold text-text-primary whitespace-nowrap font-sans no-underline hover:text-text-brand transition-colors duration-150 u-underline"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Contact row */}
-        <div class="flex flex-row items-center gap-[24px]">
-          {/* "Kontak" label */}
-          <span class="text-[14px] leading-normal font-semibold text-text-tertiary whitespace-nowrap font-sans">
-            Kontak
-          </span>
-
-          {/* WhatsApp */}
-          <a
-            href={WA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-row items-center gap-[8px] no-underline group"
-            aria-label="Hubungi via WhatsApp"
-          >
-            <svg
-              viewBox="0 0 14 14"
-              preserveAspectRatio="xMidYMid meet"
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-[20px] h-[20px] shrink-0"
-              aria-hidden="true"
-            >
-              <path
-                d="M7 1.3125q-1.53125 0-2.81641 0.73828-1.28516 0.73828-2.07812 2.05078-0.79297 1.3125-0.79297 2.81641 0 1.50391 0.71094 2.81641l-0.49219 1.64062q-0.05469 0.21875 0 0.46484 0.05469 0.24609 0.21875 0.41016 0.16406 0.16406 0.41016 0.21875 0.24609 0.05469 0.46484 0l1.64063-0.49219q1.58594 0.875 3.33593 0.6836 1.75-0.19141 3.11719-1.36719 1.36719-1.17578 1.80469-2.89844 0.4375-1.72266-0.19141-3.39062-0.62891-1.66797-2.07812-2.67969-1.44922-1.01172-3.25391-1.01172z m0 10.5q-1.3125 0-2.46094-0.65625-0.10938-0.05469-0.21875-0.05469l-1.91406 0.49219 0.49219-1.80469q0.05469-0.16406-0.05469-0.32812-0.82031-1.42188-0.62891-3.03516 0.19141-1.61328 1.33985-2.78906 1.14844-1.17578 2.78906-1.39453 1.64063-0.21875 3.0625 0.57422 1.42188 0.79297 2.05078 2.32422 0.62891 1.53125 0.19141 3.08984-0.4375 1.55859-1.72266 2.57031-1.28516 1.01172-2.92578 1.01172z m2.89844-3.99219l-1.14844-0.65625q-0.21875-0.10938-0.4375-0.10937-0.21875 0-0.4375 0.16406l-0.65625 0.38281q-0.49219-0.32813-0.82031-0.82031l0.38281-0.65625q0.16406-0.21875 0.16406-0.4375 0-0.21875-0.10937-0.4375l-0.65625-1.14844q-0.10938-0.16406-0.30078-0.27344-0.19141-0.10938-0.41016-0.10937-0.82031 0-1.39453 0.57422-0.57422 0.57422-0.57422 1.39453 0 1.3125 0.65625 2.40625 0.65625 1.09375 1.75 1.75 1.09375 0.65625 2.40625 0.65625 0.82031 0 1.39453-0.57422 0.57422-0.57422 0.57422-1.39453 0-0.21875-0.10938-0.41016-0.10938-0.19141-0.32812-0.30078l0.05469 0z m-1.58594 1.80469q-0.76563 0-1.50391-0.30078-0.73828-0.30078-1.28515-0.84766-0.54688-0.54688-0.84766-1.28515-0.30078-0.73828-0.30078-1.50391 0-0.4375 0.30078-0.76563 0.30078-0.32813 0.73828-0.32812l0.65625 1.09375-0.54687 0.82031q-0.10938 0.21875 0 0.4375 0.49219 1.03906 1.53125 1.53125 0.21875 0.10938 0.4375 0l0.82031-0.54687 1.09375 0.65625q0 0.4375-0.32813 0.73828-0.32813 0.30078-0.76562 0.30078z"
-                fill="#08745A"
-              ></path>
-            </svg>
-            <span class="text-[16px] leading-normal font-semibold text-text-brand whitespace-nowrap font-sans">
-              WhatsApp
-            </span>
-          </a>
-
-          {/* Email */}
-          <a
-            href={`mailto:${footer.contact.email}`}
-            class="flex flex-row items-center gap-[8px] no-underline group"
-            aria-label={`Email ${footer.contact.email}`}
-          >
-            <svg
-              viewBox="0 0 14.000015258789062 14"
-              preserveAspectRatio="xMidYMid meet"
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-[20px] h-[20px] shrink-0"
-              aria-hidden="true"
-            >
-              <path
-                d="M2.69336 11.08447q-0.40332 0-0.67334-0.27002-0.27002-0.27002-0.27002-0.67334l0-6.28222q0-0.40332 0.27002-0.67334 0.27002-0.27002 0.67334-0.27002l8.61328 0q0.40332 0 0.67334 0.27002 0.27002 0.27002 0.27002 0.67334l0 6.28222q0 0.40332-0.27002 0.67334-0.27002 0.27002-0.67334 0.27002l-8.61328 0z m8.97217-7.06836l-4.40576 2.88477q-0.06152 0.03076-0.12647 0.05469-0.06152 0.02051-0.1333 0.0205-0.07178 0-0.13672-0.0205-0.06152-0.02393-0.12305-0.05469l-4.40576-2.88477 0 6.125q0 0.15723 0.09912 0.25977 0.10254 0.09912 0.25977 0.09912l8.61328 0q0.15723 0 0.25635-0.09912 0.10254-0.10254 0.10254-0.25977l0-6.125z m-4.66553 2.39942l4.48779-2.91553-8.97558 0 4.48779 2.91553z m-4.66553-2.39942l0 0.12305q0-0.05127 0-0.13672 0-0.08887 0-0.17431 0-0.11279 0-0.16065 0-0.05127 0 0.01709l0-0.18457 0 0.18457q0-0.06836 0-0.02734 0 0.04102 0 0.16064 0 0.08887 0 0.18115 0 0.09229 0 0.14014l0-0.12305 0 6.125q0 0.15723 0 0.25977 0 0.09912 0 0.09912 0 0 0-0.09912 0-0.10254 0-0.25977l0-6.125z"
-                fill="#08745A"
-              ></path>
-            </svg>
-            <span class="text-[16px] leading-normal font-semibold text-text-brand whitespace-nowrap font-sans">
-              Email
-            </span>
-          </a>
-        </div>
-
+    <div class="ft__kontak">
+      <div>
+        <p class="ft__kontak-judul">Mau tanya dulu? Chat admin Sahabat Warga.</p>
+        <p class="ft__kontak-sub">WhatsApp <a href={waTeks} target="_blank" rel="noopener noreferrer">+62 857-1118-7599</a> · <a href={`mailto:${footer.contact.email}`}>{footer.contact.email}</a></p>
+      </div>
+      <div class="ft__kontak-aksi">
+        <a href={waTeks} target="_blank" rel="noopener noreferrer" class="ft__wa u-press">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Chat admin di WhatsApp
+        </a>
+        {!STORE_LIVE && (
+          <span class="ft__toko" aria-label="Segera di Google Play"><small>SEGERA DI</small>Google Play</span>
+        )}
       </div>
     </div>
 
-    {/* ── Company row: legal name, office address, phone ── */}
-    <address class="flex flex-col gap-[8px] not-italic font-sans text-[14px] leading-relaxed font-medium text-text-secondary">
-      <span class="text-[16px] font-bold text-text-primary">{footer.company.name}</span>
+    <address class="ft__alamat">
+      <strong>{footer.company.name}</strong>
       <span>{footer.company.address}</span>
-      <span>
-        Telepon:{' '}
-        <a
-          href={footer.company.phoneHref}
-          class="font-semibold text-text-brand no-underline hover:underline"
-        >
-          {footer.company.phone}
-        </a>
-      </span>
+      <span>Telepon: <a href={footer.company.phoneHref}>{footer.company.phone}</a></span>
     </address>
 
-    {/* ── Bottom row: copyright (left) + legal links (right) ── */}
-    <div class="w-full border-t border-border pt-[24px] flex flex-row items-center justify-between">
-      <p class="text-[14px] leading-normal font-medium text-text-secondary whitespace-nowrap font-sans m-0">
-        {footer.copyright}
-      </p>
-      <ul class="flex flex-row items-center gap-[28px] list-none m-0 p-0">
-        {footer.legal.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class="text-[14px] leading-normal font-medium text-text-secondary whitespace-nowrap font-sans no-underline hover:text-text-primary transition-colors duration-150 u-underline"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
+    <div class="ft__bawah">
+      <p>{footer.copyright}</p>
+      <ul>
+        {footer.legal.map((link) => (<li><a href={link.href}>{link.label}</a></li>))}
       </ul>
+      <a class="ft__induk" href="https://studio.saga.co.id" target="_blank" rel="noopener noreferrer">
+        <span>Produk dari</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="22" height="22" aria-hidden="true"><g transform="translate(-7.55 -7.55) scale(1.059)"><path fill="#0A5CFF" d="M128 12A90 90 0 0 0 128 192V142A40 40 0 0 1 128 62Z"/><path fill="#8FE3A9" d="M128 64A90 90 0 0 1 128 244V194A40 40 0 0 0 128 114Z"/></g></svg>
+        <strong>Saga Tekno Studio</strong>
+      </a>
     </div>
-
   </div>
-
-  {/* ── Mobile layout (<lg) — stacked, no overflow at 375px ── */}
-  <style>
-    @media (max-width: 1023px) {
-      footer > div {
-        padding-left: 24px;
-        padding-right: 24px;
-        padding-top: 48px;
-        padding-bottom: 32px;
-        gap: 40px;
-      }
-      /* Top row: stack vertically */
-      footer > div > div:first-child {
-        flex-direction: column;
-        gap: 32px;
-      }
-      /* Links block: align start on mobile */
-      footer > div > div:first-child > div:last-child {
-        align-items: flex-start;
-      }
-      /* Nav links: wrap on mobile */
-      footer > div > div:first-child > div:last-child nav ul {
-        flex-wrap: wrap;
-        gap: 16px 24px;
-      }
-      /* Contact row: wrap on mobile */
-      footer > div > div:first-child > div:last-child > div:last-child {
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-      /* Bottom row: stack on mobile */
-      footer > div > div:last-child {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-      /* Legal links: wrap on mobile */
-      footer > div > div:last-child ul {
-        flex-wrap: wrap;
-        gap: 12px 24px;
-      }
-    }
-  </style>
 </footer>
+
+{/* Mobile only: sticky bar with the two main actions */}
+<div class="bar-bawah" data-bar-bawah>
+  <a href="#mulai" data-open="waitlist" class="bar-bawah__utama u-press">Buat komunitas gratis</a>
+  <a href={waTeks} target="_blank" rel="noopener noreferrer" class="bar-bawah__wa u-press" aria-label="Chat admin di WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+</div>
+
+<style>
+  .bar-bawah { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--color-border); font-family: var(--font-sans); transform: translateY(110%); transition: transform .25s ease; }
+  .bar-bawah.tampil { transform: none; }
+  .bar-bawah__utama { flex: 1; display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 14px; background: var(--color-primary); color: var(--color-on-primary); font-weight: 800; font-size: 15px; text-decoration: none; }
+  .bar-bawah__wa { display: flex; align-items: center; justify-content: center; width: 52px; height: 50px; border-radius: 14px; background: var(--color-mint); color: var(--color-hijau-tua); }
+  @media (min-width: 1024px) { .bar-bawah { display: none; } }
+  /* keep the Sobi launcher clear of the sticky bar on phones */
+  @media (max-width: 1023px) { :global(.sobi-launcher-root) { bottom: 84px !important; } }
+  .ft { background: #08130E; color: #E6EEEA; font-family: var(--font-sans); }
+  .ft a { color: inherit; text-decoration: none; }
+  .ft__isi { max-width: 1440px; margin: 0 auto; padding: 48px 20px 112px; display: flex; flex-direction: column; gap: 32px; }
+  .ft__atas { display: flex; flex-direction: column; gap: 24px; }
+  .ft__merek img { display: block; height: 30px; width: auto; }
+  .ft__merek p { margin: 12px 0 0; color: var(--color-abu-terang); font-size: 15px; font-weight: 500; }
+  .ft__tautan { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 15px; font-weight: 600; }
+  .ft__kontak { background: #12241C; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .ft__kontak-judul { margin: 0; font-size: 20px; font-weight: 800; color: #fff; line-height: 1.25; }
+  .ft__kontak-sub { margin: 6px 0 0; font-size: 14px; color: var(--color-abu-terang); }
+  .ft__kontak-sub a { text-decoration: underline; text-underline-offset: 3px; }
+  .ft__kontak-aksi { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .ft__wa { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary) !important; font-weight: 800; font-size: 16px; }
+  .ft__toko { display: inline-flex; flex-direction: column; padding: 9px 16px; border-radius: 14px; border: 1px dashed #4A6457; font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .ft__toko small { font-size: 10px; letter-spacing: 1px; color: #7E9188; }
+  .ft__alamat { font-style: normal; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.6; color: var(--color-abu-terang); }
+  .ft__alamat strong { color: #fff; font-size: 15px; }
+  .ft__alamat a { text-decoration: underline; text-underline-offset: 3px; }
+  .ft__bawah { border-top: 1px solid #2C4439; padding-top: 24px; display: flex; flex-direction: column; gap: 16px; font-size: 13px; color: #7E9188; }
+  .ft__bawah p { margin: 0; }
+  .ft__bawah ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .ft__bawah ul a:hover, .ft__tautan a:hover { color: var(--color-hijau-muda); }
+  .ft__induk { display: inline-flex; align-items: center; gap: 8px; }
+  .ft__induk strong { color: #E6EEEA; font-size: 14px; }
+  @media (min-width: 1024px) {
+    .ft__isi { padding: 72px 48px 40px; gap: 44px; }
+    .ft__atas { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+    .ft__kontak { flex-direction: row; justify-content: space-between; align-items: center; padding: 24px 28px; }
+    .ft__bawah { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+  @media (min-width: 1280px) { .ft__isi { padding-left: 120px; padding-right: 120px; } }
+</style>
+
+<script>
+  // Show the sticky bar only after the visitor scrolls past the first screen.
+  const bar = document.querySelector<HTMLElement>('[data-bar-bawah]');
+  if (bar) {
+    const cek = () => bar.classList.toggle('tampil', window.scrollY > 480);
+    window.addEventListener('scroll', cek, { passive: true });
+    cek();
+  }
+</script>

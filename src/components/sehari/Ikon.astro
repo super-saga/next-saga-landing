@@ -1,0 +1,7 @@
+---
+import data from '../../data/sehari.json';
+interface Props { nama: string; ukuran?: number; tebal?: number }
+const { nama, ukuran = 22, tebal = 2 } = Astro.props;
+const d = (data.ikon as Record<string, string>)[nama] ?? '';
+---
+<svg width={ukuran} height={ukuran} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={tebal} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>

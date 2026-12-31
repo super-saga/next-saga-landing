@@ -5,29 +5,39 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
   --color-primary: #0E9F76;
-  --color-on-primary: #FFFFFF;
-  --color-text-brand: #08745A;
+  --color-on-primary: #14261E;
+  --color-text-brand: #08664C;
   --color-emerald-900: #06372A;
   --color-emerald-300: #5FD4AE;
   --color-accent: #C9F5E4;
   --color-on-accent: #06372A;
   --color-mint-50: #EEFBF5;
-  --color-ink-900: #0F1A17;
+  --color-ink-900: #14261E;
   --color-ink-800: #1B2724;
   --color-ink-700: #2A3733;
   --color-secondary: #46607E;
-  --color-bg: #F6F7F6;
+  --color-bg: #F7F4EC;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #EEF1EF;
-  --color-surface-inverse: #0F1A17;
-  --color-border: #E3E7E5;
-  --color-text-primary: #0F1A17;
-  --color-text-secondary: #6B7672;
+  --color-surface-muted: #EFEADC;
+  --color-surface-inverse: #0C1A14;
+  --color-border: #E4E1D6;
+  --color-text-primary: #14261E;
+  --color-text-secondary: #5B6B63;
   --color-text-tertiary: #98A29E;
   --color-text-inverse: #FFFFFF;
   --color-danger: #E5484D;
   --color-warning: #E8A317;
   --color-info: #3B82C4;
+
+  --color-krem: #F7F4EC;
+  --color-krem-2: #EFEADC;
+  --color-gelap: #0C1A14;
+  --color-gelap-2: #12392C;
+  --color-mint: #E3F5EE;
+  --color-mint-2: #DDEFE7;
+  --color-hijau-tua: #08664C;
+  --color-hijau-muda: #7BE3BF;
+  --color-abu-terang: #B7C6BE;
 
   --radius-sm: 12px;
   --radius-md: 16px;
